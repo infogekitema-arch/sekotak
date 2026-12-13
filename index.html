@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sekotas — Kabar Wilayah &amp; Pasar Warga dalam Satu Ruang</title>
+    <title>Sekotak — Kabar Wilayah &amp; Pasar Warga dalam Satu Ruang</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,11 +40,9 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-emerald-600 selection:text-white">
 
-    <!-- Keranjang Pasar Warga -->
+    <!-- Keranjang Pasar Warga (Tengah Kiri Layar) -->
     <button type="button" id="sekotas-cart-launcher" onclick="openCartModal()" class="fixed left-4 top-1/2 -translate-y-1/2 z-40 inline-flex items-center gap-2 rounded-full bg-slate-900 px-4 py-3 text-sm font-bold text-white shadow-xl hover:bg-slate-800 cursor-pointer">
-        <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-        <span>Keranjang</span>
-        <span id="sekotas-cart-count" class="min-w-6 h-6 rounded-full bg-emerald-500 px-1.5 flex items-center justify-center text-xs">0</span>
+        <i data-lucide="shopping-basket" class="w-5 h-5"></i><span>Keranjang</span><span id="sekotas-cart-count" class="min-w-6 h-6 rounded-full bg-emerald-500 px-1.5 flex items-center justify-center text-xs">0</span>
     </button>
 
     <!-- Toast Notification Container -->
@@ -59,15 +57,15 @@
                     <img
                         src="uploads/logo_sekotak.jpg"
                         alt="Logo SEKOTAS"
-                        onerror="this.onerror=null;this.src='https://placehold.co/80x80/0f172a/10b981?text=SK';"
                         class="w-16 h-16 md:w-20 md:h-20 object-contain select-none transition-transform group-hover:scale-105"
                     >
+
                     <div>
                         <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">
                             SEKOTAK
                         </span>
                         <span class="text-[11px] font-medium text-slate-500 hidden sm:block mt-1">
-                            Kabar Wilayah &amp; Pasar Warga
+                            Seputar Kota Tasik
                         </span>
                     </div>
                 </a>
@@ -94,26 +92,32 @@
                         <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
                         <span>Pasar Warga</span>
                     </a>
-                    <a href="#direktori-jasa" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 whitespace-nowrap transition-colors">
-                        <i data-lucide="phone-call" class="w-4 h-4 shrink-0"></i>
-                        <span>Direktori Jasa</span>
+                    <a href="lensa_warga.php"
+                       class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 whitespace-nowrap transition-colors">
+                        <i data-lucide="camera" class="w-4 h-4"></i>
+                        <span>Lensa Warga</span>
                     </a>
                     <a href="#kata-warga" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 whitespace-nowrap transition-colors">
                         <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
                         <span>Kata Warga</span>
                     </a>
 
+                    <div class="hidden 2xl:flex items-center gap-1.5">
+
+                    </div>
+
                     <button
                         type="button"
-                        onclick="openPostModal()"
+                        onclick="openPostModal('produk')"
                         class="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm whitespace-nowrap transition-colors cursor-pointer shrink-0"
                     >
                         <i data-lucide="plus-circle" class="w-4 h-4 shrink-0"></i>
-                        <span>Pasang Iklan</span>
+                        <span>Promosi</span>
                     </button>
                 </nav>
             </div>
 
+            <!-- Bar Bawah: Search khusus HP (<768px) + Navigasi Pill untuk HP & Tablet (<1024px) -->
             <div class="lg:hidden pb-3 space-y-2.5">
                 <div class="md:hidden relative">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -137,14 +141,14 @@
         </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- HERO SECTION & FILTER AREA -->
     <section class="bg-slate-900 text-white relative overflow-hidden">
         <div class="absolute inset-0 opacity-20 pointer-events-none">
             <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-emerald-500 blur-3xl"></div>
             <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-sky-600 blur-3xl"></div>
         </div>
 
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 relative z-10 space-y-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 relative z-10">
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
                     <div id="headline-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
@@ -152,12 +156,13 @@
                         Berita Utama &bull; Kota Tasikmalaya
                     </div>
 
+                    <!-- Foto Headline Utama 16:9 penuh di atas judul -->
                     <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-800 border border-slate-700/80 shadow-lg">
                         <img
                             id="headline-img"
                             src="uploads/berita/foto_berita.jpg"
-                            alt="Kabar Wilayah & Pasar Warga Kota Tasikmalaya"
-                            onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80';"
+                            alt="Kabar Wilayah & Pasar Warga Kota Tasikmalaya."
+                            onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
                             class="w-full aspect-video object-cover"
                         >
                     </div>
@@ -178,29 +183,46 @@
                                 onclick="openSekotasHeadline()"
                                 class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
                             <span>Baca Selengkapnya</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4">
+                                <path d="M5 12h14"></path>
+                                <path d="m12 5 7 7-7 7"></path>
+                            </svg>
                         </button>
+
+                        <a id="headline-admin-link" href="admin/login.php"
+                           class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-emerald-400">
+                                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                            <span>Admin</span>
+                        </a>
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col gap-3 sm:gap-4">
+                <div class="lg:col-span-5 lg:self-start lg:mt-4 flex flex-col gap-3 sm:gap-4 min-w-0">
                     <div class="grid grid-cols-3 gap-3 sm:gap-4">
+                        <!-- Grid 1: Prakiraan Cuaca Kota Tasikmalaya -->
                         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 text-center flex flex-col justify-center">
                             <div id="tasik-weather-temp" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">--°C</div>
                             <div id="tasik-weather-desc" class="text-xs text-slate-300 mt-1 truncate" title="Cuaca Kota Tasikmalaya">Memuat...</div>
                         </div>
 
+                        <!-- Grid 2: Waktu Sholat Kota Tasikmalaya -->
                         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 text-center flex flex-col justify-center">
-                            <div id="tasik-prayer-time" class="text-2xl sm:text-3xl font-extrabold text-white">04:15</div>
+                            <div id="tasik-prayer-time" class="text-2xl sm:text-3xl font-extrabold text-white">03:57</div>
                             <div id="tasik-prayer-name" class="text-xs text-slate-300 mt-1 truncate" title="Jadwal Sholat Kota Tasikmalaya">Subuh &bull; Tasik</div>
                         </div>
 
+                        <!-- Grid 3: Jam & Tanggal Real-Time -->
                         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 text-center flex flex-col justify-center">
-                            <div id="tasik-live-clock" class="text-2xl sm:text-3xl font-extrabold text-sky-400">--:--</div>
-                            <div id="tasik-live-date" class="text-xs text-slate-300 mt-1 truncate">Tasikmalaya</div>
+                            <div id="tasik-live-clock" class="text-2xl sm:text-3xl font-extrabold text-sky-400">20:24</div>
+                            <div id="tasik-live-date" class="text-xs text-slate-300 mt-1 truncate">Sab, 5 Des 2026</div>
                         </div>
                     </div>
 
+                    <!-- Strip Fakta Singkat Kota Tasikmalaya -->
+                    <!-- Kartu 1 -->
                     <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="min-w-0">
                             <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Fakta Singkat Tasik</div>
@@ -212,17 +234,118 @@
                             Fakta Lain
                         </button>
                     </div>
+
+                    <!-- Kartu 2: Kurs Referensi Valas -->
+                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-emerald-500/25 hover:border-emerald-400/45 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Kurs Referensi Valas
+                                </span>
+                                <span id="tasik-kurs-updated" class="text-[11px] text-slate-400"></span>
+                            </div>
+
+                            <div id="tasik-kurs-multi" class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
+                                <span class="text-slate-300">Memuat kurs referensi ke Rupiah...</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
+                            <div>
+                                <div id="promo-valas-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Sponsor Valas</div>
+                                <div id="promo-valas-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">PT Valas Tasik Sejahtera</div>
+                                <div id="promo-valas-addr" class="text-[11px] text-slate-400 leading-snug">Jl. HZ. Mustofa No. 12, Tasikmalaya</div>
+                            </div>
+                            <a id="promo-valas-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20kurs%20dan%20penempatan%20sponsor%20valas%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 3: Paket Umroh -->
+                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-slate-700/80 hover:border-emerald-400/40 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                                    Paket Umroh &bull; Tasikmalaya
+                                </span>
+                                <span class="text-[11px] text-slate-400">&bull; Info &amp; Penawaran</span>
+                            </div>
+
+                            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
+                                    <span id="promo-umroh-prog-label" class="text-[11px] font-bold tracking-wide text-slate-400">PROGRAM</span>
+                                    <strong id="promo-umroh-prog-val" class="font-bold text-white">Reguler 9 Hari</strong>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
+                                    <span id="promo-umroh-price-label" class="text-[11px] font-bold tracking-wide text-slate-400">MULAI</span>
+                                    <strong id="promo-umroh-price-val" class="font-extrabold text-emerald-300">Rp 28 Jutaan</strong>
+                                </span>
+                                <span id="promo-umroh-note" class="text-[11px] text-slate-400">(contoh estimasi / info mitra)</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
+                            <div>
+                                <div id="promo-umroh-sponsor-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Umroh</div>
+                                <div id="promo-umroh-sponsor-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
+                                <div id="promo-umroh-sponsor-addr" class="text-[11px] text-slate-400 leading-snug">Wilayah Kota Tasikmalaya</div>
+                            </div>
+                            <a id="promo-umroh-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20paket%20umroh%20%2F%20kerja%20sama%20mitra%20umroh%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Kartu 4: Info Hotel & Penginapan -->
+                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-slate-700/80 hover:border-emerald-400/40 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                                    Info Hotel &amp; Penginapan
+                                </span>
+                                <span class="text-[11px] text-slate-400">&bull; Kota Tasikmalaya</span>
+                            </div>
+
+                            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
+                                    <span id="promo-hotel-type-label" class="text-[11px] font-bold tracking-wide text-slate-400">TIPE</span>
+                                    <strong id="promo-hotel-type-val" class="font-bold text-white">Hotel &amp; Transit</strong>
+                                </span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
+                                    <span id="promo-hotel-access-label" class="text-[11px] font-bold tracking-wide text-slate-400">AKSES</span>
+                                    <strong id="promo-hotel-access-val" class="font-extrabold text-emerald-300">Pusat Kota &amp; Sekitarnya</strong>
+                                </span>
+                                <span id="promo-hotel-note" class="text-[11px] text-slate-400">(info direktori / mitra)</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
+                            <div>
+                                <div id="promo-hotel-sponsor-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Hotel</div>
+                                <div id="promo-hotel-sponsor-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
+                                <div id="promo-hotel-sponsor-addr" class="text-[11px] text-slate-400 leading-snug">Kota Tasikmalaya</div>
+                            </div>
+                            <a id="promo-hotel-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20hotel%20%2F%20penempatan%20mitra%20penginapan%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
+                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Kartu Promo Mitra / Sponsor -->
-            <div id="promo-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-
-            <!-- Filter Area -->
-            <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <!-- Filter Area Dinamis dari Tabel wilayah -->
+            <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-2 text-sm text-slate-300 shrink-0">
                     <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
-                    <span class="font-semibold text-slate-200">Filter Wilayah:</span>
+                    <a href="info_loker.php" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition-colors shrink-0">
+                        <i data-lucide="briefcase" class="w-4 h-4 text-amber-400"></i>
+                        <span>Info Loker</span>
+                    </a>
                 </div>
                 <div id="area-filter-group" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
                     <button type="button" data-area="Semua Area" class="area-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all cursor-pointer shrink-0">
@@ -347,7 +470,7 @@
                     <p class="text-sm text-slate-600 mt-1">Sampaikan pendapat, apresiasi lapak UMKM, atau tanggapi komentar warga sekitar.</p>
                 </div>
                 <div class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3.5 py-2 rounded-xl self-start sm:self-auto">
-                    Total Suara: <span id="comment-total-count" class="text-emerald-700 font-bold">3</span> Komentar
+                    Total Suara: <span id="comment-total-count" class="text-emerald-700 font-bold">0</span> Komentar
                 </div>
             </div>
 
@@ -355,7 +478,7 @@
                 <div class="lg:col-span-5 space-y-4">
                     <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
                         <h3 class="text-base font-bold text-slate-900 mb-1">Tulis Komentar Baru</h3>
-                        <p class="text-xs text-slate-500 mb-4">Mode statis GitHub Pages menyimpan komentar baru pada sesi/peramban lokal Anda.</p>
+                        <p class="text-xs text-slate-500 mb-4">Komentar yang disetujui admin akan tampil sesuai wilayah yang dipilih.</p>
 
                         <form id="form-kata-warga" class="space-y-3.5">
                             <div>
@@ -406,6 +529,17 @@
                             </button>
                         </form>
                     </div>
+
+                    <div id="sekotas-payment-panel" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-700">Sudah melakukan transfer DANA? <span id="sekotas-payment-order" class="font-bold text-emerald-700"></span> <span id="sekotas-payment-total" class="font-bold text-slate-900"></span></span>
+                        <a
+                            href="panel_pembayaran_dana.php"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
+                        >
+                            <i data-lucide="receipt" class="w-4 h-4"></i>
+                            Kirim Bukti Pembayaran
+                        </a>
+                    </div>
                 </div>
 
                 <div class="lg:col-span-7 space-y-4">
@@ -429,13 +563,16 @@
 
     <!-- FOOTER -->
     <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-                <p>&copy; 2026 Sekotas Digital Ekosistem. Dibangun untuk kemandirian informasi &amp; ekonomi warga.</p>
-                <span>Kota Tasikmalaya &bull; Jawa Barat</span>
-            </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800 items-start">
+            <div class="md:col-span-5"></div>
         </div>
-    </footer>
+
+        <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-4 text-xs text-slate-500 text-center">
+            <p>&copy; 2026 SEKOTAK Digital Ekosistem. Jl.Gn Cariu, Cibunigeulis, Bungursari - Kota Tasikmalaya.</p>
+        </div>
+    </div>
+</footer>
 
     <!-- MODAL HEADLINE UTAMA -->
     <div id="sekotas-headline-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
@@ -443,18 +580,27 @@
             <div class="p-6 space-y-4">
                 <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
-                        <span class="text-xs font-semibold text-emerald-400">Berita Utama &bull; Kota Tasikmalaya</span>
-                        <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Kabar Wilayah &amp; Pasar Warga Kota Tasikmalaya.</h3>
+                        <span id="modal-headline-badge" class="text-xs font-semibold text-emerald-400">Berita Utama &bull; Kota Tasikmalaya</span>
+                        <h3 id="modal-headline-title" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Kabar Wilayah &amp; Pasar Warga Kota Tasikmalaya.</h3>
                     </div>
-                    <button type="button" onclick="closeModal('sekotas-headline-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
+                    <button type="button" onclick="closeSekotasHeadline()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
+                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-800 border border-slate-700/80">
+                    <img
+                        id="modal-headline-img"
+                        src="uploads/berita/foto_berita.jpg"
+                        alt="Kabar Wilayah & Pasar Warga Kota Tasikmalaya."
+                        onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
+                        class="w-full h-full object-cover"
+                    >
+                </div>
                 <div class="text-sm text-slate-300 leading-relaxed space-y-3">
-                    <p>Pantau perkembangan kabar lingkungan, agenda warga, promo UMKM lokal, dan layanan jasa terpercaya di seluruh wilayah Kota Tasikmalaya dalam satu ruang informasi yang terhubung langsung ke WhatsApp.</p>
+                    <p id="modal-headline-body">Pantau perkembangan kabar lingkungan, agenda warga, promo UMKM lokal, dan layanan jasa terpercaya di seluruh wilayah Kota Tasikmalaya dalam satu ruang informasi yang terhubung langsung ke WhatsApp.</p>
                 </div>
                 <div class="pt-2 flex justify-end">
-                    <button type="button" onclick="closeModal('sekotas-headline-modal')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
+                    <button type="button" onclick="closeSekotasHeadline()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
                         Tutup
                     </button>
                 </div>
@@ -462,7 +608,7 @@
         </div>
     </div>
 
-    <!-- MODAL DETAIL INFO DAERAH -->
+    <!-- MODAL 1: DETAIL INFO DAERAH -->
     <div id="info-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="p-6 sm:p-7 space-y-4">
@@ -473,7 +619,13 @@
                     </button>
                 </div>
                 <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
-                    <img id="modal-info-img" src="" alt="Foto Berita" class="w-full h-full object-cover">
+                    <img
+                        id="modal-info-img"
+                        src="uploads/berita/foto_berita.jpg"
+                        alt="Foto Berita"
+                        onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
+                        class="w-full h-full object-cover"
+                    >
                 </div>
                 <h3 id="modal-info-title" class="text-xl font-bold text-slate-900 leading-snug">Judul Kabar</h3>
                 <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-3 border-b border-slate-100">
@@ -483,6 +635,10 @@
                 </div>
                 <div id="modal-info-body" class="text-sm text-slate-700 leading-relaxed space-y-3 max-h-64 overflow-y-auto pr-1 break-words"></div>
                 <div class="pt-3 flex items-center justify-end gap-3">
+                    <button type="button" onclick="shareCurrentInfo()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        Salin Info
+                    </button>
                     <button type="button" onclick="closeModal('info-detail-modal')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer">
                         Tutup
                     </button>
@@ -491,7 +647,7 @@
         </div>
     </div>
 
-    <!-- MODAL DETAIL PRODUK PASAR WARGA -->
+    <!-- MODAL 2: DETAIL PRODUK PASAR WARGA -->
     <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
             <div class="relative h-56 sm:h-64 bg-slate-100">
@@ -504,11 +660,15 @@
                 </span>
             </div>
             <div class="p-6 space-y-4">
-                <div>
-                    <h3 id="modal-prod-title" class="text-xl font-bold text-slate-900">Nama Produk</h3>
-                    <p id="modal-prod-price" class="text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p>
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h3 id="modal-prod-title" class="text-xl font-bold text-slate-900">Nama Produk</h3>
+                        <p id="modal-prod-price" class="text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p>
+                    </div>
                 </div>
-                <p id="modal-prod-desc" class="text-sm text-slate-600 leading-relaxed">Deskripsi lengkap produk UMKM.</p>
+                <p id="modal-prod-desc" class="text-sm text-slate-600 leading-relaxed">
+                    Deskripsi lengkap produk UMKM.
+                </p>
                 <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 flex items-center justify-between text-xs sm:text-sm">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">
@@ -524,8 +684,8 @@
                     </div>
                     <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-xs">Siap Pesan</span>
                 </div>
-                <div class="pt-2">
-                    <button type="button" onclick="addCurrentProductToCart()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                <div class="pt-2 flex flex-col sm:flex-row gap-2">
+                    <button type="button" id="modal-prod-add-cart" onclick="addCurrentProductToCart()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
                         <i data-lucide="shopping-basket" class="w-5 h-5"></i> Tambah ke Keranjang
                     </button>
                 </div>
@@ -533,39 +693,39 @@
         </div>
     </div>
 
-    <!-- MODAL KERANJANG -->
+    <!-- MODAL KERANJANG DAN CHECKOUT -->
     <div id="sekotas-cart-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
             <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <h3 class="text-xl font-extrabold text-slate-900">Keranjang Belanja</h3>
-                    <p class="text-xs text-slate-500 mt-1">Ringkasan pesanan lokal sebelum konfirmasi ke penjual / DANA.</p>
-                </div>
-                <button type="button" onclick="closeModal('sekotas-cart-modal')" class="p-2 rounded-lg hover:bg-slate-100 cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
+                <div><h3 class="text-xl font-extrabold text-slate-900">Keranjang Belanja</h3><p class="text-xs text-slate-500 mt-1">Produk dari beberapa penjual dapat dibayar dalam satu pesanan.</p></div>
+                <button type="button" onclick="closeModal('sekotas-cart-modal')" class="p-2 rounded-lg hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <div class="p-5 sm:p-6 space-y-5">
-                <div id="sekotas-cart-items" class="space-y-3"></div>
-                <div class="border-t border-slate-100 pt-4 flex items-center justify-between">
-                    <span class="font-bold text-slate-700">Subtotal</span>
-                    <strong id="sekotas-cart-subtotal" class="text-lg text-emerald-700">Rp 0</strong>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-600 space-y-1">
-                    <p class="font-semibold text-slate-800">Pembayaran / Konfirmasi:</p>
-                    <p>Transfer ke DANA <strong>3901082124708893</strong> (GEKITEMA) atau hubungi penjual melalui tombol WhatsApp pada direktori/produk.</p>
-                </div>
+                <div id="sekotas-cart-items" class="space-y-3"><p class="text-sm text-slate-500">Keranjang masih kosong.</p></div>
+                <div class="border-t border-slate-100 pt-4 flex items-center justify-between"><span class="font-bold text-slate-700">Subtotal</span><strong id="sekotas-cart-subtotal" class="text-lg text-emerald-700">Rp 0</strong></div>
+                <form id="sekotas-checkout-form" class="space-y-3" onsubmit="submitSekotasCheckout(event)">
+                    <h4 class="font-bold text-slate-900">Data Pemesan</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input name="nama_pelanggan" required maxlength="120" placeholder="Nama lengkap" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500">
+                        <input name="no_wa_pelanggan" required maxlength="25" placeholder="Nomor kontak / HP (08...)" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500">
+                    </div>
+                    <textarea name="alamat_pengiriman" required rows="2" maxlength="1000" placeholder="Alamat pengiriman / titik pengambilan" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                    <textarea name="catatan" rows="2" maxlength="1000" placeholder="Catatan pesanan (opsional)" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500"></textarea>
+                    <p class="text-xs text-slate-500">Pesanan akan dicatat sebagai satu transaksi. Setelah itu, transfer ke DANA 3901082124708893 (GEKITEMA) dan isi acuan pesanan/barang di panel pembayaran.</p>
+                    <button id="sekotas-checkout-submit" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Buat Pesanan</button>
+                    <p id="sekotas-checkout-message" class="text-sm" role="status"></p>
+                </form>
             </div>
         </div>
     </div>
 
-    <!-- MODAL TAMBAH ITEM -->
+    <!-- MODAL 3: PASANG DAGANGAN / KIRIM INFO WARGA -->
     <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col">
             <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-900">Pasang Produk / Jasa Lokal</h3>
-                    <p class="text-xs text-slate-500">Ditambahkan langsung ke daftar Pasar Warga pada sesi browser ini.</p>
+                    <h3 class="text-lg font-bold text-slate-900">Publikasikan ke Sekotas</h3>
+                    <p class="text-xs text-slate-500">Kiriman Anda akan ditampilkan pada sesi browser ini (mode statis).</p>
                 </div>
                 <button type="button" onclick="closeModal('post-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -573,10 +733,10 @@
             </div>
 
             <div class="p-6 overflow-y-auto">
-                <form id="form-add-product" class="space-y-4">
+                <form id="form-add-product" enctype="multipart/form-data" class="space-y-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Produk atau Jasa *</label>
-                        <input type="text" id="prod-name" name="nama_item" required placeholder="Contoh: Paket Nasi Liwet Tampah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                        <input type="text" id="prod-name" name="nama_item" required placeholder="Contoh: Paket Nasi Liwet Tampah / Servis AC Panggilan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none">
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -590,7 +750,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Harga (Rp) *</label>
-                            <input type="number" id="prod-price" name="harga" required min="500" placeholder="25000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                            <input type="number" id="prod-price" name="harga" required min="500" placeholder="Contoh: 25000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
                         </div>
                     </div>
 
@@ -611,27 +771,78 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp *</label>
-                        <input type="tel" id="prod-wa" name="no_wa" required placeholder="082124708893" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kontak Aktif *</label>
+                            <input type="tel" id="prod-wa" name="no_wa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Produk (Opsional)</label>
+                            <input type="file" id="prod-foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
+                        </div>
                     </div>
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat *</label>
-                        <textarea id="prod-desc" name="deskripsi" rows="2" required placeholder="Jelaskan keunggulan produk atau jasa..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none"></textarea>
+                        <textarea id="prod-desc" name="deskripsi" rows="2" required placeholder="Jelaskan keunggulan produk, jam buka, atau area jangkauan antar..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none"></textarea>
                     </div>
 
                     <button type="submit" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition-colors cursor-pointer">
-                        Tambahkan ke Pasar Warga
+                        Kirim ke Pasar Warga
                     </button>
                 </form>
             </div>
         </div>
     </div>
 
+    <!-- DATA STATIS UNTUK GITHUB PAGES -->
     <script>
-        function sekotasWaLink(rawPhone, message) {
-            let digits = String(rawPhone || '').replace(/\D+/g, '');
+        const headlineData = {
+            badge: 'Berita Utama • Kota Tasikmalaya',
+            title_top: 'Kabar Wilayah & Pasar Warga',
+            title_bottom: 'Kota Tasikmalaya.',
+            summary: 'Info wilayah terkini, pasar UMKM, dan jasa lokal se-Kota Tasikmalaya (Cihideung, Tawang, Bungursari, Indihiang & sekitarnya) yang langsung nyambung ke WhatsApp.',
+            full_body: 'Pantau perkembangan kabar lingkungan, agenda warga, promo UMKM lokal, dan layanan jasa terpercaya di seluruh wilayah Kota Tasikmalaya dalam satu ruang informasi yang terhubung langsung ke WhatsApp.',
+            admin_url: 'admin/login.php',
+            foto_berita: 'uploads/berita/foto_berita.jpg'
+        };
+
+        const promoCards = {
+            valas: {
+                sponsor_label: 'Sponsor Valas',
+                sponsor_name: 'PT Valas Tasik Sejahtera',
+                sponsor_addr: 'Jl. HZ. Mustofa No. 12, Tasikmalaya',
+                wa_number: '6282124708893',
+                wa_text: 'Halo, saya ingin menanyakan info kurs dan penempatan sponsor valas di SEKOTAS.'
+            },
+            umroh: {
+                program_label: 'PROGRAM',
+                program_value: 'Reguler 9 Hari',
+                price_label: 'MULAI',
+                price_value: 'Rp 28 Jutaan',
+                note_text: '(contoh estimasi / info mitra)',
+                sponsor_label: 'Mitra Umroh',
+                sponsor_name: 'Slot Mitra Tersedia',
+                sponsor_addr: 'Wilayah Kota Tasikmalaya',
+                wa_number: '6282124708893',
+                wa_text: 'Halo, saya ingin menanyakan paket umroh / kerja sama mitra umroh di SEKOTAS.'
+            },
+            hotel: {
+                type_label: 'TIPE',
+                type_value: 'Hotel & Transit',
+                access_label: 'AKSES',
+                access_value: 'Pusat Kota & Sekitarnya',
+                note_text: '(info direktori / mitra)',
+                sponsor_label: 'Mitra Hotel',
+                sponsor_name: 'Slot Mitra Tersedia',
+                sponsor_addr: 'Kota Tasikmalaya',
+                wa_number: '6282124708893',
+                wa_text: 'Halo, saya ingin menanyakan info hotel / penempatan mitra penginapan di SEKOTAS.'
+            }
+        };
+
+        function buildSekotasWaLink(rawPhone, message) {
+            let digits = String(rawPhone ?? '').replace(/\D+/g, '');
             if (!digits) return '#';
             if (digits.startsWith('0')) {
                 digits = '62' + digits.slice(1);
@@ -639,229 +850,209 @@
             return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message || '');
         }
 
-        const promoCardsData = {
-            valas: {
-                key: 'valas',
-                title: 'Layanan Valas & Kurs',
-                subtitleLabel: 'Sponsor Valas',
-                sponsorName: 'PT Valas Tasik Sejahtera',
-                sponsorAddr: 'Jl. HZ. Mustofa No. 12, Tasikmalaya',
-                waNumber: '6282124708893',
-                waText: 'Halo, saya ingin menanyakan info kurs dan penempatan sponsor valas di SEKOTAS.'
-            },
-            umroh: {
-                key: 'umroh',
-                title: 'Paket Umroh & Haji',
-                programLabel: 'PROGRAM',
-                programValue: 'Reguler 9 Hari',
-                priceLabel: 'MULAI',
-                priceValue: 'Rp 28 Jutaan',
-                noteText: '(contoh estimasi / info mitra)',
-                sponsorLabel: 'Mitra Umroh',
-                sponsorName: 'Slot Mitra Tersedia',
-                sponsorAddr: 'Wilayah Kota Tasikmalaya',
-                waNumber: '6282124708893',
-                waText: 'Halo, saya ingin menanyakan paket umroh / kerja sama mitra umroh di SEKOTAS.'
-            },
-            hotel: {
-                key: 'hotel',
-                title: 'Akomodasi & Hotel',
-                typeLabel: 'TIPE',
-                typeValue: 'Hotel & Transit',
-                accessLabel: 'AKSES',
-                accessValue: 'Pusat Kota & Sekitarnya',
-                noteText: '(info direktori / mitra)',
-                sponsorLabel: 'Mitra Hotel',
-                sponsorName: 'Slot Mitra Tersedia',
-                sponsorAddr: 'Kota Tasikmalaya',
-                waNumber: '6282124708893',
-                waText: 'Halo, saya ingin menanyakan info hotel / penempatan mitra penginapan di SEKOTAS.'
-            }
-        };
-
-        let infoList = [
-            {
-                id: 1,
-                area: 'Pusat Kota',
-                category: 'Layanan Publik',
-                title: 'Pelayanan Administrasi & Informasi Warga Kota Tasikmalaya',
-                summary: 'Cek jadwal layanan kependudukan, pengumuman kelurahan, dan panduan alur administrasi untuk warga sekitar pusat kota.',
-                content: 'Pantau jadwal pelayanan kelurahan, administrasi kependudukan, serta informasi fasilitas publik di kawasan Pusat Kota Tasikmalaya.\n\nPastikan membawa dokumen pendukung sesuai jenis layanan dan datang pada jam operasional yang berlaku.',
-                author: 'Redaksi Sekotas',
-                time: '13 Des 2026 08:00',
-                foto_berita: 'uploads/berita/foto_berita.jpg'
-            },
-            {
-                id: 2,
-                area: 'Utara',
-                category: 'Agenda & Bazar',
-                title: 'Pameran Produk UMKM & Kerajinan Wilayah Utara',
-                summary: 'Pelaku usaha lokal menampilkan produk kuliner kemasan, kopi sangrai, dan kerajinan tangan khas daerah.',
-                content: 'Warga dan pengunjung dapat melihat langsung ragam produk UMKM wilayah Utara mulai dari kuliner rumahan, kopi lokal, hingga kerajinan tangan.',
-                author: 'Paguyuban UMKM',
-                time: '12 Des 2026 15:30',
-                foto_berita: 'uploads/berita/foto_berita.jpg'
-            },
-            {
-                id: 3,
-                area: 'Selatan',
-                category: 'Lalu Lintas & Jalan',
-                title: 'Informasi Arus Lalu Lintas & Perbaikan Jalan Lingkungan',
-                summary: 'Imbauan kewaspadaan bagi pengendara roda dua dan roda empat pada titik perbaikan jalan dan jam sibuk.',
-                content: 'Harap berhati-hati saat melintas di ruas jalan yang sedang dalam pemeliharaan rutin dan gunakan jalur alternatif bila terjadi kepadatan arus kendaraan.',
-                author: 'Relawan Wilayah',
-                time: '12 Des 2026 10:15',
-                foto_berita: 'uploads/berita/foto_berita.jpg'
-            },
-            {
-                id: 4,
-                area: 'Timur',
-                category: 'Cuaca & Siaga',
-                title: 'Prakiraan Cuaca Harian & Kesiapsiagaan Lingkungan',
-                summary: 'Waspada hujan lokal disertai angin pada sore hari; pastikan saluran air dan selokan lingkungan tetap lancar.',
-                content: 'Berdasarkan pemantauan cuaca harian, potensi hujan lokal dapat terjadi pada siang hingga sore hari. Warga diimbau memeriksa kebersihan saluran air di sekitar rumah.',
-                author: 'Posko Informasi',
-                time: '11 Des 2026 17:00',
-                foto_berita: 'uploads/berita/foto_berita.jpg'
-            }
-        ];
-
-        let serviceDirectory = [
-            {
-                id: 1,
-                name: 'Bengkel & Servis Harian Tasik',
-                role: 'Servis Ringan, Kelistrikan & Perbaikan Rumah',
-                area: 'Pusat Kota',
-                phone: '6282124708893',
-                badge: 'Siaga Cepat',
-                icon: 'wrench'
-            },
-            {
-                id: 2,
-                name: 'KilatWarga Express',
-                role: 'Kurir Antar Paket & Dokumen Dalam Kota',
-                area: 'Pusat Kota',
-                phone: '628159558893',
-                badge: 'Antar Cepat',
-                icon: 'truck'
-            },
-            {
-                id: 3,
-                name: 'Jasa Kebersihan & Angkut Ringan',
-                role: 'Pembersihan Rumah & Pindahan Skala Kecil',
-                area: 'Utara',
-                phone: '6282124708893',
-                badge: 'Terjadwal',
-                icon: 'sparkles'
-            },
-            {
-                id: 4,
-                name: 'Tukang Bangunan & Atap Bocor',
-                role: 'Perbaikan Talang, Keramik & Pengecatan',
-                area: 'Selatan',
-                phone: '6282124708893',
-                badge: 'Siaga Cepat',
-                icon: 'hammer'
-            }
-        ];
-
-        let commentsList = [
-            {
-                id: 303,
-                author: 'Kang Asep',
-                area: 'Timur',
-                time: '4 hari lalu',
-                text: 'Semoga minggu depan Bazar Pangan Murah bisa diadakan lagi di Lapangan Blok C dengan stan kuliner lebih banyak.',
-                replies: [
-                    {
-                        id: 402,
-                        author: 'Paguyuban UMKM Timur',
-                        time: '4 hari lalu',
-                        text: 'Siap Kang Asep, pendaftaran stan tambahan untuk pekan depan sudah mulai dibuka.'
-                    }
-                ]
-            },
-            {
-                id: 302,
-                author: 'Ibu Ratna',
-                area: 'Selatan',
-                time: '4 hari lalu',
-                text: 'Sudah coba pesan Beras Pandan Wangi dari Tani Sejahtera lewat keranjang Sekotas, pulen dan langsung diantar sorenya.',
-                replies: []
-            },
-            {
-                id: 301,
-                author: 'Pak Hendra',
-                area: 'Pusat Kota',
-                time: '4 hari lalu',
-                text: 'Sangat terbantu dengan info pengalihan arus Car Free Day pagi ini, jadi tidak terjebak macet saat berangkat kerja.',
-                replies: [
-                    {
-                        id: 401,
-                        author: 'Admin Sekotas',
-                        time: '4 hari lalu',
-                        text: 'Terima kasih Pak Hendra! Info lalu lintas rutin kami perbarui setiap pagi bersama relawan.'
-                    }
-                ]
-            }
-        ];
-
-        let marketList = [
-            {
-                id: 1,
-                name: 'Beras Pandan Wangi Organik 5kg (Panen Petani Lokal)',
-                category: 'Kuliner & Sembako',
-                price: 74000,
-                seller: 'Tani Sejahtera',
-                area: 'Selatan',
-                whatsapp: '628159558893',
-                image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80',
-                desc: 'Beras pulen wangi alami tanpa pemutih dan pengawet, langsung dari penggilingan petani lokal.'
-            },
-            {
-                id: 2,
-                name: 'Paket Sambal Roa & Lauk Kering Rumahan (3 Botol)',
-                category: 'Kuliner & Sembako',
-                price: 55000,
-                seller: 'Dapur Mbok Darmi',
-                area: 'Pusat Kota',
-                whatsapp: '6282124708893',
-                image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=800&q=80',
-                desc: 'Dibuat segar dengan cabai pilihan dan ikan asap berkualitas, praktis untuk stok lauk keluarga.'
-            },
-            {
-                id: 3,
-                name: 'Tas Anyaman Bambu & Rotan Buatan Tangan',
-                category: 'Kerajinan & Produk Lokal',
-                price: 115000,
-                seller: 'Kriya Nusantara',
-                area: 'Timur',
-                whatsapp: '6282124708893',
-                image: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=800&q=80',
-                desc: 'Tas anyaman halus dengan lapisan kain katun di bagian dalam, cocok untuk belanja harian atau suvenir.'
-            }
-        ];
-
-        const defaultCategoryImages = {
-            'Kuliner & Sembako': 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80',
-            'Kerajinan & Produk Lokal': 'https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80',
-            'Jasa Harian & Kurir': 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80'
-        };
-
-        const fallbackBeritaFoto = 'https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1200&q=80';
+        let infoList = [];
+        let marketList = [{"id":6,"name":"Set Cangkir \u0026 Teko Keramik Tanah Liat","category":"Kerajinan \u0026 Produk Lokal","price":145000,"seller":"Gerabah Asri","area":"Barat","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1610701596007-11502861dcfa?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Satu set berisi 1 teko dan 4 cangkir keramik glasir food-grade hasil karya perajin lokal wilayah Barat. Menjaga kehangatan teh dan kopi lebih lama."},{"id":5,"name":"Jasa Kurir Lokal \u0026 Antar Paket Sehari Sampai","category":"Jasa Harian \u0026 Kurir","price":10000,"seller":"KilatWarga Express","area":"Pusat Kota","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1580674285054-bed31e145f59?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Layanan antar dokumen, makanan, dan paket UMKM dalam kota. Tarif flat mulai Rp 10.000 jarak dekat, amanah, dan bisa bayar di tempat (COD)."},{"id":4,"name":"Kopi Arabika Gunung Lokal 250gr (Sangrai Medium)","category":"Kuliner \u0026 Sembako","price":65000,"seller":"Kedai Sangrai Warga","area":"Utara","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1559525839-b184a4d698c7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Biji kopi pilihan dari kebun dataran tinggi setempat. Tersedia dalam bentuk biji utuh (whole bean) atau giling halus\/sedang sesuai alat seduh Anda."},{"id":3,"name":"Tas Anyaman Bambu \u0026 Rotan Buatan Tangan","category":"Kerajinan \u0026 Produk Lokal","price":115000,"seller":"Kriya Nusantara","area":"Timur","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1590874103328-eac38a683ce7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Tas anyaman halus dengan lapisan kain katun di bagian dalam. Cocok untuk belanja harian, hampers lebaran, maupun suvenir khas daerah. Menerima pesanan custom."},{"id":2,"name":"Paket Sambal Roa \u0026 Lauk Kering Rumahan (3 Botol)","category":"Kuliner \u0026 Sembako","price":55000,"seller":"Dapur Mbok Darmi","area":"Pusat Kota","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1596040033229-a9821ebd058d?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Dibuat segar setiap pagi dengan cabai pilihan dan ikan asap berkualitas. Tahan hingga 3 minggu di suhu ruang, praktis untuk stok lauk keluarga atau bekal perjalanan."},{"id":1,"name":"Beras Pandan Wangi Organik 5kg (Panen Petani Lokal)","category":"Kuliner \u0026 Sembako","price":74000,"seller":"Tani Sejahtera","area":"Selatan","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1586201375761-83865001e31c?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Beras pulen wangi alami tanpa pemutih dan pengawet, langsung dari penggilingan petani lokal. Gratis ongkir untuk area Selatan dan Pusat Kota minimal pembelian 2 karung."}];
+        let serviceDirectory = [];
+        let commentsList = [];
 
         let sekotasCart = {};
         let activeCartProductId = null;
-        let currentArea = 'Semua Area';
-        let currentCategory = 'Semua';
-        let currentSearch = '';
-        let openReplyBoxId = null;
+        try { sekotasCart = JSON.parse(localStorage.getItem('sekotas_market_cart') || '{}') || {}; } catch (_) { sekotasCart = {}; }
 
-        try {
-            sekotasCart = JSON.parse(localStorage.getItem('sekotak_static_cart') || '{}') || {};
-        } catch (_) {
-            sekotasCart = {};
+        function setTextSafe(id, value) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.textContent = value;
+            }
         }
+
+        function hydrateStaticHeadlineAndPromo() {
+            const badgeEl = document.getElementById('headline-badge');
+            if (badgeEl) {
+                badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${escapeHTML(headlineData.badge)}`;
+            }
+            setTextSafe('headline-title-top', headlineData.title_top);
+            setTextSafe('headline-title-bottom', headlineData.title_bottom);
+            const summaryEl = document.getElementById('headline-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = escapeHTML(headlineData.summary).replace(/\n/g, '<br>');
+            }
+            const imgEl = document.getElementById('headline-img');
+            if (imgEl && headlineData.foto_berita) {
+                imgEl.src = headlineData.foto_berita;
+                imgEl.alt = `${headlineData.title_top} ${headlineData.title_bottom}`.trim();
+            }
+            const adminLink = document.getElementById('headline-admin-link');
+            if (adminLink && headlineData.admin_url) {
+                adminLink.setAttribute('href', headlineData.admin_url);
+            }
+
+            setTextSafe('modal-headline-badge', headlineData.badge);
+            setTextSafe('modal-headline-title', `${headlineData.title_top} ${headlineData.title_bottom}`.trim());
+            const modalBody = document.getElementById('modal-headline-body');
+            if (modalBody) {
+                modalBody.innerHTML = escapeHTML(headlineData.full_body).replace(/\n/g, '<br>');
+            }
+            const modalImg = document.getElementById('modal-headline-img');
+            if (modalImg && headlineData.foto_berita) {
+                modalImg.src = headlineData.foto_berita;
+            }
+
+            setTextSafe('promo-valas-label', promoCards.valas.sponsor_label);
+            setTextSafe('promo-valas-name', promoCards.valas.sponsor_name);
+            setTextSafe('promo-valas-addr', promoCards.valas.sponsor_addr);
+            const valasWa = document.getElementById('promo-valas-wa');
+            if (valasWa) valasWa.setAttribute('href', buildSekotasWaLink(promoCards.valas.wa_number, promoCards.valas.wa_text));
+
+            setTextSafe('promo-umroh-prog-label', promoCards.umroh.program_label);
+            setTextSafe('promo-umroh-prog-val', promoCards.umroh.program_value);
+            setTextSafe('promo-umroh-price-label', promoCards.umroh.price_label);
+            setTextSafe('promo-umroh-price-val', promoCards.umroh.price_value);
+            setTextSafe('promo-umroh-note', promoCards.umroh.note_text);
+            setTextSafe('promo-umroh-sponsor-label', promoCards.umroh.sponsor_label);
+            setTextSafe('promo-umroh-sponsor-name', promoCards.umroh.sponsor_name);
+            setTextSafe('promo-umroh-sponsor-addr', promoCards.umroh.sponsor_addr);
+            const umrohWa = document.getElementById('promo-umroh-wa');
+            if (umrohWa) umrohWa.setAttribute('href', buildSekotasWaLink(promoCards.umroh.wa_number, promoCards.umroh.wa_text));
+
+            setTextSafe('promo-hotel-type-label', promoCards.hotel.type_label);
+            setTextSafe('promo-hotel-type-val', promoCards.hotel.type_value);
+            setTextSafe('promo-hotel-access-label', promoCards.hotel.access_label);
+            setTextSafe('promo-hotel-access-val', promoCards.hotel.access_value);
+            setTextSafe('promo-hotel-note', promoCards.hotel.note_text);
+            setTextSafe('promo-hotel-sponsor-label', promoCards.hotel.sponsor_label);
+            setTextSafe('promo-hotel-sponsor-name', promoCards.hotel.sponsor_name);
+            setTextSafe('promo-hotel-sponsor-addr', promoCards.hotel.sponsor_addr);
+            const hotelWa = document.getElementById('promo-hotel-wa');
+            if (hotelWa) hotelWa.setAttribute('href', buildSekotasWaLink(promoCards.hotel.wa_number, promoCards.hotel.wa_text));
+        }
+
+        function saveSekotasCart() {
+            localStorage.setItem('sekotas_market_cart', JSON.stringify(sekotasCart));
+            updateSekotasCartCount();
+        }
+        function updateSekotasCartCount() {
+            const count = Object.values(sekotasCart).reduce((sum, qty) => sum + Math.max(0, Number(qty) || 0), 0);
+            const el = document.getElementById('sekotas-cart-count'); if (el) el.textContent = count;
+        }
+        function addToCart(id) {
+            const item = marketList.find(p => Number(p.id) === Number(id));
+            if (!item) return;
+            sekotasCart[id] = Math.min(99, (Number(sekotasCart[id]) || 0) + 1);
+            saveSekotasCart(); showToast(item.name + ' ditambahkan ke keranjang.');
+        }
+        function addCurrentProductToCart() {
+            if (activeCartProductId !== null) addToCart(activeCartProductId);
+        }
+        function changeCartQty(id, delta) {
+            const next = (Number(sekotasCart[id]) || 0) + delta;
+            if (next <= 0) delete sekotasCart[id]; else sekotasCart[id] = Math.min(99, next);
+            saveSekotasCart(); renderSekotasCart();
+        }
+        function removeCartItem(id) { delete sekotasCart[id]; saveSekotasCart(); renderSekotasCart(); }
+        function renderSekotasCart() {
+            const holder = document.getElementById('sekotas-cart-items');
+            const subtotalEl = document.getElementById('sekotas-cart-subtotal');
+            if (!holder || !subtotalEl) return;
+            let subtotal = 0; const rows = [];
+            Object.entries(sekotasCart).forEach(([id, qty]) => {
+                const item = marketList.find(p => Number(p.id) === Number(id));
+                if (!item || Number(qty) < 1) return;
+                const line = Number(item.price) * Number(qty); subtotal += line;
+                rows.push(`<div class="flex items-center gap-3 border border-slate-100 rounded-xl p-3"><div class="min-w-0 flex-1"><p class="font-bold text-sm text-slate-900 truncate">${escapeHTML(item.name)}</p><p class="text-xs text-slate-500">${escapeHTML(item.seller)} · ${formatRupiah(item.price)}</p></div><div class="flex items-center gap-2"><button type="button" onclick="changeCartQty(${Number(id)},-1)" class="w-7 h-7 rounded-lg bg-slate-100 cursor-pointer">−</button><span class="text-sm font-bold">${Number(qty)}</span><button type="button" onclick="changeCartQty(${Number(id)},1)" class="w-7 h-7 rounded-lg bg-slate-100 cursor-pointer">+</button><button type="button" onclick="removeCartItem(${Number(id)})" class="ml-1 text-rose-600 text-xs font-semibold cursor-pointer">Hapus</button></div></div>`);
+            });
+            holder.innerHTML = rows.length ? rows.join('') : '<p class="text-sm text-slate-500 py-3">Keranjang masih kosong. Tambahkan produk dari Pasar Warga.</p>';
+            subtotalEl.textContent = formatRupiah(subtotal);
+            const submit = document.getElementById('sekotas-checkout-submit');
+            if (submit) {
+                submit.disabled = rows.length === 0;
+                submit.textContent = 'Buat Pesanan';
+                submit.classList.toggle('opacity-50', rows.length === 0);
+            }
+        }
+        function openCartModal() { renderSekotasCart(); openModal('sekotas-cart-modal'); refreshIcons(); }
+
+        async function submitSekotasCheckout(event) {
+            event.preventDefault();
+            const message = document.getElementById('sekotas-checkout-message');
+            const button = document.getElementById('sekotas-checkout-submit');
+            const items = Object.entries(sekotasCart)
+                .map(([id, qty]) => ({ id: Number(id), jumlah: Number(qty) }))
+                .filter(row => row.id > 0 && row.jumlah > 0);
+
+            if (!items.length) {
+                if (message) {
+                    message.className = 'text-sm text-rose-600 font-medium';
+                    message.textContent = 'Keranjang masih kosong.';
+                }
+                return;
+            }
+
+            const form = event.currentTarget;
+            const payload = Object.fromEntries(new FormData(form).entries());
+            let totalAmount = 0;
+            items.forEach(row => {
+                const found = marketList.find(p => Number(p.id) === row.id);
+                if (found) totalAmount += Number(found.price) * row.jumlah;
+            });
+
+            const generatedOrderNo = 'SKT-' + String(Date.now()).slice(-6);
+            const buyerPhone = String(payload.no_wa_pelanggan || '').trim();
+            sekotasCart = {};
+            saveSekotasCart();
+            renderSekotasCart();
+            form.reset();
+
+            if (message) {
+                const orderRef = `<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-extrabold tracking-wide">${escapeHTML(generatedOrderNo)}</span>`;
+                message.className = 'text-sm text-emerald-700 font-semibold leading-relaxed';
+                message.innerHTML = `"SCREEN SHOOT" KODE PESANAN ANDA : ${orderRef} , Lakukan Pembayaran Ke DANA 3901082124708893 (GEKITEMA) . Kirim bukti pembayaran dengan meyertakan KODE PESANAN . Form Bukti Pembayaran terletak halaman paling bawah website sekotas`;
+            }
+            if (button) {
+                button.textContent = 'Buat Pesanan';
+                button.disabled = false;
+            }
+
+            setTextSafe('sekotas-payment-order', generatedOrderNo);
+            setTextSafe('sekotas-payment-total', formatRupiah(totalAmount));
+
+            const proofPhoneEl = document.getElementById('sekotas-proof-phone');
+            const proofOrderEl = document.getElementById('sekotas-proof-order');
+            const paymentPanel = document.getElementById('sekotas-payment-panel');
+
+            if (proofPhoneEl && buyerPhone) proofPhoneEl.value = buyerPhone;
+            if (proofOrderEl && !proofOrderEl.value.trim()) {
+                proofOrderEl.placeholder = 'Tulis nama, jenis & jumlah barang untuk transfer DANA';
+            }
+            if (paymentPanel) {
+                paymentPanel.classList.remove('hidden');
+                paymentPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        }
+
+        const defaultCategoryImages = {
+            "Kuliner & Sembako": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80",
+            "Kerajinan & Produk Lokal": "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80",
+            "Jasa Harian & Kurir": "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80"
+        };
+
+        const defaultBeritaFoto = 'uploads/berita/foto_berita.jpg';
+        const fallbackBeritaFoto = 'uploads/berita/foto_berita.jpg';
+
+        function resolveBeritaFoto(item) {
+            const raw = item && item.foto_berita ? String(item.foto_berita).trim() : '';
+            if (!raw) return defaultBeritaFoto;
+            if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('uploads/')) {
+                return raw;
+            }
+            return 'uploads/berita/' + raw;
+        }
+
+        let currentArea = "Semua Area";
+        let currentCategory = "Semua";
+        let currentSearch = "";
+        let activeInfoDetail = null;
+        let openReplyBoxId = null;
 
         function refreshIcons() {
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
@@ -871,11 +1062,11 @@
 
         function escapeHTML(str) {
             return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#039;');
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
         }
 
         function formatRupiah(number) {
@@ -886,69 +1077,29 @@
             }).format(Number(number) || 0);
         }
 
+        function getCategoryBadgeStyle(category) {
+            switch (category) {
+                case "Lalu Lintas & Jalan": return "bg-amber-100 text-amber-800 border-amber-200";
+                case "Layanan Publik": return "bg-sky-100 text-sky-800 border-sky-200";
+                case "Agenda & Bazar": return "bg-emerald-100 text-emerald-800 border-emerald-200";
+                case "Cuaca & Siaga": return "bg-rose-100 text-rose-800 border-rose-200";
+                default: return "bg-slate-100 text-slate-800 border-slate-200";
+            }
+        }
+
         function showToast(message) {
             const container = document.getElementById('toast-container');
             if (!container) return;
             const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto flex items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all duration-300';
+            toast.className = "pointer-events-auto flex items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all duration-300 translate-y-2 opacity-0";
             toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
             refreshIcons();
-            setTimeout(() => toast.remove(), 3000);
-        }
-
-        function renderPromoCards() {
-            const grid = document.getElementById('promo-cards-grid');
-            if (!grid) return;
-
-            const v = promoCardsData.valas;
-            const u = promoCardsData.umroh;
-            const h = promoCardsData.hotel;
-
-            grid.innerHTML = `
-                <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="text-xs font-semibold text-emerald-400">${escapeHTML(v.subtitleLabel)}</div>
-                        <h3 class="text-base font-bold text-white mt-0.5">${escapeHTML(v.title)}</h3>
-                        <p class="text-xs text-slate-200 font-semibold mt-2">${escapeHTML(v.sponsorName)}</p>
-                        <p class="text-xs text-slate-400">${escapeHTML(v.sponsorAddr)}</p>
-                    </div>
-                    <a href="${escapeHTML(sekotasWaLink(v.waNumber, v.waText))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Tanya Info Valas
-                    </a>
-                </div>
-
-                <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold">
-                            <span>${escapeHTML(u.programLabel)}: ${escapeHTML(u.programValue)}</span>
-                            <span>${escapeHTML(u.priceLabel)}: ${escapeHTML(u.priceValue)}</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">${escapeHTML(u.title)}</h3>
-                        <p class="text-xs text-slate-200 font-semibold mt-1">${escapeHTML(u.sponsorLabel)} &bull; ${escapeHTML(u.sponsorName)}</p>
-                        <p class="text-[11px] text-slate-400">${escapeHTML(u.sponsorAddr)} ${escapeHTML(u.noteText)}</p>
-                    </div>
-                    <a href="${escapeHTML(sekotasWaLink(u.waNumber, u.waText))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Tanya Info Umroh
-                    </a>
-                </div>
-
-                <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 flex flex-col justify-between gap-3">
-                    <div>
-                        <div class="flex items-center justify-between text-xs text-sky-400 font-semibold">
-                            <span>${escapeHTML(h.typeLabel)}: ${escapeHTML(h.typeValue)}</span>
-                            <span>${escapeHTML(h.accessLabel)}: ${escapeHTML(h.accessValue)}</span>
-                        </div>
-                        <h3 class="text-base font-bold text-white mt-1">${escapeHTML(h.title)}</h3>
-                        <p class="text-xs text-slate-200 font-semibold mt-1">${escapeHTML(h.sponsorLabel)} &bull; ${escapeHTML(h.sponsorName)}</p>
-                        <p class="text-[11px] text-slate-400">${escapeHTML(h.sponsorAddr)} ${escapeHTML(h.noteText)}</p>
-                    </div>
-                    <a href="${escapeHTML(sekotasWaLink(h.waNumber, h.waText))}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-colors">
-                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Tanya Info Hotel
-                    </a>
-                </div>
-            `;
-            refreshIcons();
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
         }
 
         function renderInfoSection() {
@@ -957,7 +1108,7 @@
             if (!grid || !empty) return;
 
             const filtered = infoList.filter(item => {
-                const matchArea = currentArea === 'Semua Area' || item.area === currentArea;
+                const matchArea = currentArea === "Semua Area" || item.area === currentArea;
                 const q = currentSearch.toLowerCase();
                 const matchSearch = !q ||
                     item.title.toLowerCase().includes(q) ||
@@ -973,12 +1124,14 @@
                 return;
             }
             empty.classList.add('hidden');
-            grid.innerHTML = filtered.map(item => `
+            grid.innerHTML = filtered.map(item => {
+                const fotoSrc = resolveBeritaFoto(item);
+                return `
                 <article class="bg-white border border-slate-200/90 hover:border-emerald-500/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
                     <div>
                         <div class="w-full aspect-[4/3] bg-slate-100 overflow-hidden">
                             <img
-                                src="${escapeHTML(item.foto_berita || fallbackBeritaFoto)}"
+                                src="${escapeHTML(fotoSrc)}"
                                 alt="${escapeHTML(item.title)}"
                                 onerror="this.onerror=null;this.src='${fallbackBeritaFoto}';"
                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -986,7 +1139,7 @@
                         </div>
                         <div class="p-5 pb-0">
                             <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${getCategoryBadgeStyle(item.category)}">
                                     ${escapeHTML(item.category)}
                                 </span>
                                 <span class="text-[11px] text-slate-400 font-medium">${escapeHTML(item.time)}</span>
@@ -1009,7 +1162,8 @@
                         </button>
                     </div>
                 </article>
-            `).join('');
+            `;
+            }).join('');
             refreshIcons();
         }
 
@@ -1019,13 +1173,14 @@
             if (!grid || !empty) return;
 
             const filtered = marketList.filter(item => {
-                const matchArea = currentArea === 'Semua Area' || item.area === currentArea;
-                const matchCat = currentCategory === 'Semua' || item.category === currentCategory;
+                const matchArea = currentArea === "Semua Area" || item.area === currentArea;
+                const matchCat = currentCategory === "Semua" || item.category === currentCategory;
                 const q = currentSearch.toLowerCase();
                 const matchSearch = !q ||
                     item.name.toLowerCase().includes(q) ||
                     item.desc.toLowerCase().includes(q) ||
                     item.seller.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q) ||
                     item.area.toLowerCase().includes(q);
                 return matchArea && matchCat && matchSearch;
             });
@@ -1037,13 +1192,15 @@
             }
             empty.classList.add('hidden');
             grid.innerHTML = filtered.map(item => {
-                const imgSrc = item.image || defaultCategoryImages[item.category] || defaultCategoryImages['Kuliner & Sembako'];
+                const formattedPrice = formatRupiah(item.price);
+                const imgSrc = item.image || defaultCategoryImages[item.category] || defaultCategoryImages["Kuliner & Sembako"];
+
                 return `
                 <div class="bg-white border border-slate-200/90 hover:border-emerald-500/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
                     <div>
                         <div class="relative h-48 bg-slate-100 overflow-hidden">
-                            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" onerror="this.src='${defaultCategoryImages['Kuliner & Sembako']}'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-[11px] font-semibold">
+                            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=Produk+Warga'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-semibold">
                                 ${escapeHTML(item.category)}
                             </span>
                         </div>
@@ -1055,12 +1212,12 @@
                                 </span>
                             </div>
                             <h3 class="text-base font-bold text-slate-900 leading-snug mb-2 line-clamp-2">${escapeHTML(item.name)}</h3>
-                            <p class="text-lg font-extrabold text-emerald-600">${formatRupiah(item.price)}</p>
+                            <p class="text-lg font-extrabold text-emerald-600">${formattedPrice}</p>
                         </div>
                     </div>
                     <div class="px-5 pb-5 pt-2 flex items-center gap-2">
                         <button type="button" onclick="addToCart(${Number(item.id)})" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                            <i data-lucide="shopping-basket" class="w-4 h-4"></i> Keranjang
+                            <i data-lucide="shopping-basket" class="w-4 h-4"></i> Tambah ke Keranjang
                         </button>
                         <button type="button" onclick="openProductDetail(${Number(item.id)})" class="py-2.5 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
                             Detail
@@ -1077,36 +1234,43 @@
             return digits.startsWith('62') ? '0' + digits.slice(2) : digits;
         }
 
+        function normalizeServiceIcon(rawIcon) {
+            const allowedIcons = ['wrench', 'wind', 'truck', 'hammer', 'phone-call', 'bike', 'sparkles', 'shield-check'];
+            const clean = String(rawIcon ?? '').trim().toLowerCase();
+            return allowedIcons.includes(clean) ? clean : 'wrench';
+        }
+
         function renderServiceDirectory() {
             const grid = document.getElementById('service-directory-grid');
             if (!grid) return;
 
-            const filtered = serviceDirectory.filter(srv => {
-                const matchArea = currentArea === 'Semua Area' || srv.area === currentArea;
-                const q = currentSearch.toLowerCase();
-                const matchSearch = !q ||
-                    srv.name.toLowerCase().includes(q) ||
-                    srv.role.toLowerCase().includes(q) ||
-                    srv.area.toLowerCase().includes(q);
-                return matchArea && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full border border-dashed border-slate-200 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-500">Belum ada jasa yang sesuai dengan filter saat ini.</div>`;
+            if (!Array.isArray(serviceDirectory) || serviceDirectory.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full border border-dashed border-slate-200 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-500">
+                        Belum ada data direktori jasa yang berstatus tayang.
+                    </div>
+                `;
                 refreshIcons();
                 return;
             }
 
-            grid.innerHTML = filtered.map(srv => {
-                const waHref = sekotasWaLink(srv.phone, `Halo, saya ingin menghubungi jasa ${srv.name || ''} melalui SEKOTAS.`);
+            grid.innerHTML = serviceDirectory.map(srv => {
+                const digits = String(srv.phone ?? '').replace(/\D+/g, '');
+                const waNumber = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
+                const displayPhone = formatPhoneDisplay(digits);
+                const waText = encodeURIComponent(`Halo, saya ingin menghubungi jasa ${srv.name || ''} melalui SEKOTAS.`);
+                const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waText}` : '#';
+                const iconName = normalizeServiceIcon(srv.icon);
+                const badgeText = srv.badge || 'Siaga Cepat';
+
                 return `
                 <div class="border border-slate-200 hover:border-emerald-500/60 rounded-2xl p-4 flex flex-col justify-between bg-slate-50/50 hover:bg-white transition-all">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
                             <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                <i data-lucide="${escapeHTML(srv.icon || 'wrench')}" class="w-4 h-4"></i>
+                                <i data-lucide="${escapeHTML(iconName)}" class="w-4 h-4"></i>
                             </div>
-                            <span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[11px] font-semibold">${escapeHTML(srv.badge || 'Siaga Cepat')}</span>
+                            <span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[11px] font-semibold">${escapeHTML(badgeText)}</span>
                         </div>
                         <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHTML(srv.name)}</h3>
                         <p class="text-xs text-slate-600 mt-1">${escapeHTML(srv.role)}</p>
@@ -1115,10 +1279,12 @@
                         </p>
                         <p class="text-xs font-semibold text-slate-800 mt-2 flex items-center gap-1.5">
                             <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
-                            <span>WA: ${escapeHTML(formatPhoneDisplay(srv.phone))}</span>
+                            <span>WA: ${escapeHTML(displayPhone)}</span>
                         </p>
                     </div>
-                    <a href="${escapeHTML(waHref)}" target="_blank" rel="noopener noreferrer" class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition-all">
+                    <a href="${escapeHTML(waHref)}"
+                       target="_blank" rel="noopener noreferrer"
+                       class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition-all">
                         <i data-lucide="message-circle" class="w-4 h-4"></i>
                         Hubungi via WhatsApp
                     </a>
@@ -1134,7 +1300,7 @@
             if (!listEl || !emptyEl) return;
 
             const filtered = commentsList.filter(c => {
-                const matchArea = currentArea === 'Semua Area' || c.area === currentArea;
+                const matchArea = currentArea === "Semua Area" || c.area === currentArea;
                 const q = currentSearch.toLowerCase();
                 const matchSearch = !q ||
                     c.author.toLowerCase().includes(q) ||
@@ -1169,8 +1335,8 @@
                 const replyFormHTML = isReplyOpen ? `
                     <form onsubmit="submitReply(event, ${Number(c.id)})" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <input type="text" id="reply-author-${Number(c.id)}" required placeholder="Nama Anda *" class="sm:col-span-1 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
-                            <input type="text" id="reply-text-${Number(c.id)}" required placeholder="Tulis balasan singkat... *" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none">
+                            <input type="text" id="reply-author-${Number(c.id)}" required placeholder="Nama Anda *" class="sm:col-span-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-xs outline-none">
+                            <input type="text" id="reply-text-${Number(c.id)}" required placeholder="Tulis balasan singkat... *" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-xs outline-none">
                         </div>
                         <div class="flex items-center justify-end gap-2">
                             <button type="button" onclick="toggleReplyBox(${Number(c.id)})" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 cursor-pointer">Batal</button>
@@ -1214,7 +1380,7 @@
             renderCommentsSection();
         }
 
-        function submitReply(event, commentId) {
+        async function submitReply(event, commentId) {
             event.preventDefault();
             const authorInput = document.getElementById(`reply-author-${commentId}`);
             const textInput = document.getElementById(`reply-text-${commentId}`);
@@ -1229,162 +1395,13 @@
             });
             openReplyBoxId = null;
             renderCommentsSection();
-            showToast('Balasan ditambahkan.');
-        }
-
-        function saveCart() {
-            localStorage.setItem('sekotak_static_cart', JSON.stringify(sekotasCart));
-            updateCartCount();
-        }
-
-        function updateCartCount() {
-            const count = Object.values(sekotasCart).reduce((sum, qty) => sum + Math.max(0, Number(qty) || 0), 0);
-            const el = document.getElementById('sekotas-cart-count');
-            if (el) el.textContent = count;
-        }
-
-        function addToCart(id) {
-            const item = marketList.find(p => Number(p.id) === Number(id));
-            if (!item) return;
-            sekotasCart[id] = Math.min(99, (Number(sekotasCart[id]) || 0) + 1);
-            saveCart();
-            showToast(`${item.name} ditambahkan ke keranjang.`);
-        }
-
-        function addCurrentProductToCart() {
-            if (activeCartProductId !== null) addToCart(activeCartProductId);
-        }
-
-        function changeCartQty(id, delta) {
-            const next = (Number(sekotasCart[id]) || 0) + delta;
-            if (next <= 0) delete sekotasCart[id];
-            else sekotasCart[id] = Math.min(99, next);
-            saveCart();
-            renderCart();
-        }
-
-        function removeCartItem(id) {
-            delete sekotasCart[id];
-            saveCart();
-            renderCart();
-        }
-
-        function renderCart() {
-            const holder = document.getElementById('sekotas-cart-items');
-            const subtotalEl = document.getElementById('sekotas-cart-subtotal');
-            if (!holder || !subtotalEl) return;
-            let subtotal = 0;
-            const rows = [];
-            Object.entries(sekotasCart).forEach(([id, qty]) => {
-                const item = marketList.find(p => Number(p.id) === Number(id));
-                if (!item || Number(qty) < 1) return;
-                const line = Number(item.price) * Number(qty);
-                subtotal += line;
-                rows.push(`
-                    <div class="flex items-center gap-3 border border-slate-100 rounded-xl p-3">
-                        <div class="min-w-0 flex-1">
-                            <p class="font-bold text-sm text-slate-900 truncate">${escapeHTML(item.name)}</p>
-                            <p class="text-xs text-slate-500">${escapeHTML(item.seller)} &bull; ${formatRupiah(item.price)}</p>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="changeCartQty(${Number(id)}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 cursor-pointer">-</button>
-                            <span class="text-sm font-bold">${Number(qty)}</span>
-                            <button type="button" onclick="changeCartQty(${Number(id)}, 1)" class="w-7 h-7 rounded-lg bg-slate-100 cursor-pointer">+</button>
-                            <button type="button" onclick="removeCartItem(${Number(id)})" class="ml-1 text-rose-600 text-xs font-semibold cursor-pointer">Hapus</button>
-                        </div>
-                    </div>
-                `);
-            });
-            holder.innerHTML = rows.length ? rows.join('') : '<p class="text-sm text-slate-500 py-3">Keranjang masih kosong.</p>';
-            subtotalEl.textContent = formatRupiah(subtotal);
-        }
-
-        function openCartModal() {
-            renderCart();
-            openModal('sekotas-cart-modal');
-            refreshIcons();
-        }
-
-        function openInfoDetail(id) {
-            const item = infoList.find(i => Number(i.id) === Number(id));
-            if (!item) return;
-            document.getElementById('modal-info-tag').textContent = item.category || 'Info Daerah';
-            document.getElementById('modal-info-img').src = item.foto_berita || fallbackBeritaFoto;
-            document.getElementById('modal-info-title').textContent = item.title || 'Detail Kabar';
-            document.getElementById('modal-info-area').textContent = item.area || 'Kota Tasikmalaya';
-            document.getElementById('modal-info-time').textContent = item.time || '';
-            document.getElementById('modal-info-author').textContent = item.author || 'Warga Sekotas';
-            document.getElementById('modal-info-body').innerHTML = String(item.content || item.summary || '')
-                .split(/\n\s*\n+/)
-                .map(p => `<p>${escapeHTML(p).replace(/\n/g, '<br>')}</p>`)
-                .join('');
-            openModal('info-detail-modal');
-            refreshIcons();
-        }
-
-        function openProductDetail(id) {
-            activeCartProductId = Number(id);
-            const item = marketList.find(p => Number(p.id) === Number(id));
-            if (!item) return;
-            document.getElementById('modal-prod-img').src = item.image || defaultCategoryImages[item.category] || defaultCategoryImages['Kuliner & Sembako'];
-            document.getElementById('modal-prod-cat').textContent = item.category;
-            document.getElementById('modal-prod-title').textContent = item.name;
-            document.getElementById('modal-prod-price').textContent = formatRupiah(item.price);
-            document.getElementById('modal-prod-desc').textContent = item.desc;
-            document.getElementById('modal-prod-seller').textContent = item.seller;
-            document.getElementById('modal-prod-area').textContent = item.area;
-            openModal('product-detail-modal');
-            refreshIcons();
-        }
-
-        function openSekotasHeadline() {
-            openModal('sekotas-headline-modal');
-            refreshIcons();
-        }
-
-        function openPostModal() {
-            openModal('post-modal');
-            refreshIcons();
-        }
-
-        function openModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeModal(id) {
-            const modal = document.getElementById(id);
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
+            showToast('Balasan ditambahkan pada sesi browser ini.');
         }
 
         function renderAll() {
             renderInfoSection();
             renderMarketSection();
-            renderServiceDirectory();
             renderCommentsSection();
-        }
-
-        function resetAllFilters() {
-            currentArea = 'Semua Area';
-            currentCategory = 'Semua';
-            currentSearch = '';
-            document.querySelectorAll('.area-btn').forEach((b, idx) => {
-                b.className = idx === 0
-                    ? 'area-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all cursor-pointer shrink-0'
-                    : 'area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0';
-            });
-            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
-                b.className = idx === 0
-                    ? 'cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all cursor-pointer shrink-0'
-                    : 'cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-all cursor-pointer shrink-0';
-            });
-            renderAll();
         }
 
         document.querySelectorAll('.area-btn').forEach(btn => {
@@ -1413,38 +1430,192 @@
             });
         });
 
-        ['search-input-desktop', 'search-input-mobile'].forEach(id => {
-            const input = document.getElementById(id);
-            if (input) {
-                input.addEventListener('input', (e) => {
-                    currentSearch = e.target.value.trim();
-                    renderAll();
+        const searchDesktop = document.getElementById('search-input-desktop');
+        const searchMobile = document.getElementById('search-input-mobile');
+        const clearDesktop = document.getElementById('clear-search-desktop');
+        const clearMobile = document.getElementById('clear-search-mobile');
+
+        function handleSearchInput(value) {
+            currentSearch = value.trim();
+            if (searchDesktop) searchDesktop.value = value;
+            if (searchMobile) searchMobile.value = value;
+            if (clearDesktop) clearDesktop.classList.toggle('hidden', currentSearch.length === 0);
+            if (clearMobile) clearMobile.classList.toggle('hidden', currentSearch.length === 0);
+            renderAll();
+        }
+
+        if (searchDesktop) searchDesktop.addEventListener('input', (e) => handleSearchInput(e.target.value));
+        if (searchMobile) searchMobile.addEventListener('input', (e) => handleSearchInput(e.target.value));
+        if (clearDesktop) clearDesktop.addEventListener('click', () => handleSearchInput(''));
+        if (clearMobile) clearMobile.addEventListener('click', () => handleSearchInput(''));
+
+        function resetAllFilters() {
+            currentArea = "Semua Area";
+            currentCategory = "Semua";
+            handleSearchInput('');
+            document.querySelectorAll('.area-btn').forEach((b, idx) => {
+                b.className = idx === 0
+                    ? "area-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white shadow-sm transition-all cursor-pointer shrink-0"
+                    : "area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0";
+            });
+            document.querySelectorAll('.cat-btn').forEach((b, idx) => {
+                b.className = idx === 0
+                    ? "cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all cursor-pointer shrink-0"
+                    : "cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-all cursor-pointer shrink-0";
+            });
+            renderAll();
+        }
+
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openSekotasHeadline() {
+            openModal('sekotas-headline-modal');
+            refreshIcons();
+        }
+
+        function closeSekotasHeadline() {
+            closeModal('sekotas-headline-modal');
+        }
+
+        ['sekotas-headline-modal', 'info-detail-modal', 'product-detail-modal', 'sekotas-cart-modal', 'post-modal'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                el.addEventListener('click', (e) => {
+                    if (e.target.id === id) closeModal(id);
                 });
             }
         });
 
-        document.getElementById('form-kata-warga').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const author = document.getElementById('comment-author').value.trim();
-            const area = document.getElementById('comment-area').value;
-            const text = document.getElementById('comment-text').value.trim();
-            if (!author || !text) return;
-
-            commentsList.unshift({
-                id: Date.now(),
-                author,
-                area,
-                time: 'Baru saja',
-                text,
-                replies: []
-            });
-            e.target.reset();
-            renderCommentsSection();
-            showToast('Komentar ditambahkan.');
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                ['sekotas-headline-modal', 'info-detail-modal', 'product-detail-modal', 'sekotas-cart-modal', 'post-modal'].forEach(id => {
+                    const modal = document.getElementById(id);
+                    if (modal && !modal.classList.contains('hidden')) {
+                        closeModal(id);
+                    }
+                });
+            }
         });
 
-        document.getElementById('form-add-product').addEventListener('submit', (e) => {
+        function formatInfoParagraphs(rawText) {
+            const normalized = String(rawText ?? '')
+                .replace(/\r\n/g, '\n')
+                .replace(/\r/g, '\n')
+                .trim();
+
+            if (!normalized) {
+                return '<p class="text-slate-500 italic">Belum ada detail tambahan untuk kabar ini.</p>';
+            }
+
+            const paragraphs = normalized.split(/\n\s*\n+/);
+            return paragraphs
+                .map((para) => {
+                    const safeLines = para
+                        .trim()
+                        .split('\n')
+                        .map((line) => escapeHTML(line.trim()))
+                        .filter(Boolean)
+                        .join('<br>');
+                    return safeLines ? `<p>${safeLines}</p>` : '';
+                })
+                .filter(Boolean)
+                .join('');
+        }
+
+        function openInfoDetail(id) {
+            const item = infoList.find(i => Number(i.id) === Number(id));
+            if (!item) return;
+            activeInfoDetail = item;
+
+            const tagEl = document.getElementById('modal-info-tag');
+            const imgEl = document.getElementById('modal-info-img');
+            const titleEl = document.getElementById('modal-info-title');
+            const areaEl = document.getElementById('modal-info-area');
+            const timeEl = document.getElementById('modal-info-time');
+            const authorEl = document.getElementById('modal-info-author');
+            const bodyEl = document.getElementById('modal-info-body');
+
+            if (tagEl) tagEl.textContent = item.category || 'Info Daerah';
+            if (imgEl) {
+                imgEl.src = resolveBeritaFoto(item);
+                imgEl.alt = item.title || 'Foto Berita';
+            }
+            if (titleEl) titleEl.textContent = item.title || 'Detail Kabar';
+            if (areaEl) areaEl.textContent = item.area || 'Kota Tasikmalaya';
+            if (timeEl) timeEl.textContent = item.time || '';
+            if (authorEl) authorEl.textContent = item.author || 'Warga Sekotas';
+
+            const isi = String(item.content || item.summary || '').trim();
+            if (bodyEl) {
+                bodyEl.innerHTML = formatInfoParagraphs(isi);
+                bodyEl.scrollTop = 0;
+            }
+
+            openModal('info-detail-modal');
+            refreshIcons();
+        }
+
+        function shareCurrentInfo() {
+            if (!activeInfoDetail) return;
+            const shareText = `[Info Sekotas - ${activeInfoDetail.area}] ${activeInfoDetail.title}\n\n${activeInfoDetail.content || activeInfoDetail.summary}`;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(shareText)
+                    .then(() => showToast('Ringkasan info berhasil disalin ke papan klip!'))
+                    .catch(() => copyFallback(shareText));
+            } else {
+                copyFallback(shareText);
+            }
+        }
+
+        function copyFallback(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Ringkasan info berhasil disalin ke papan klip!');
+        }
+
+        function openProductDetail(id) {
+            activeCartProductId = Number(id);
+            const item = marketList.find(p => Number(p.id) === Number(id));
+            if (!item) return;
+            const formattedPrice = formatRupiah(item.price);
+            const imgSrc = item.image || defaultCategoryImages[item.category] || defaultCategoryImages["Kuliner & Sembako"];
+            document.getElementById('modal-prod-img').src = imgSrc;
+            document.getElementById('modal-prod-cat').textContent = item.category;
+            document.getElementById('modal-prod-title').textContent = item.name;
+            document.getElementById('modal-prod-price').textContent = formattedPrice;
+            document.getElementById('modal-prod-desc').textContent = item.desc;
+            document.getElementById('modal-prod-seller').textContent = item.seller;
+            document.getElementById('modal-prod-area').textContent = item.area;
+            openModal('product-detail-modal');
+            refreshIcons();
+        }
+
+        function openPostModal() {
+            openModal('post-modal');
+            refreshIcons();
+        }
+
+        document.getElementById('form-add-product').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const formEl = e.target;
             const name = document.getElementById('prod-name').value.trim();
             const category = document.getElementById('prod-category').value;
             const price = Number(document.getElementById('prod-price').value) || 0;
@@ -1462,65 +1633,261 @@
                 seller,
                 area,
                 whatsapp,
-                image: defaultCategoryImages[category] || defaultCategoryImages['Kuliner & Sembako'],
+                image: defaultCategoryImages[category] || defaultCategoryImages["Kuliner & Sembako"],
                 desc
             });
-            e.target.reset();
-            closeModal('post-modal');
             renderMarketSection();
-            showToast('Produk/jasa ditambahkan ke Pasar Warga.');
+            formEl.reset();
+            closeModal('post-modal');
+            showToast('Produk/Jasa ditambahkan pada sesi browser ini.');
         });
 
-        (function initWidgets() {
+        document.getElementById('form-kata-warga').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formEl = e.target;
+            const author = document.getElementById('comment-author').value.trim();
+            const area = document.getElementById('comment-area').value;
+            const text = document.getElementById('comment-text').value.trim();
+            if (!author || !text) return;
+
+            commentsList.unshift({
+                id: Date.now(),
+                author,
+                area,
+                time: 'Baru saja',
+                text,
+                replies: []
+            });
+            renderCommentsSection();
+            formEl.reset();
+            showToast('Komentar ditambahkan pada sesi browser ini.');
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            hydrateStaticHeadlineAndPromo();
+            renderAll();
+            renderServiceDirectory();
+            updateSekotasCartCount();
+            refreshIcons();
+        });
+    </script>
+    <script>
+        (function () {
+            const prayerTimeEl = document.getElementById('tasik-prayer-time');
+            const prayerNameEl = document.getElementById('tasik-prayer-name');
             const clockEl = document.getElementById('tasik-live-clock');
             const dateEl = document.getElementById('tasik-live-date');
+
             const namaHari = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
             const namaBulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
-            function updateClock() {
+            function updateClockAndDate() {
                 const now = new Date();
-                if (clockEl) clockEl.textContent = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-                if (dateEl) dateEl.textContent = `${namaHari[now.getDay()]}, ${now.getDate()} ${namaBulan[now.getMonth()]} ${now.getFullYear()}`;
-            }
-            updateClock();
-            setInterval(updateClock, 15000);
+                const jam = String(now.getHours()).padStart(2, '0');
+                const menit = String(now.getMinutes()).padStart(2, '0');
+                if (clockEl) clockEl.textContent = `${jam}:${menit}`;
 
-            const faktaTasik = [
-                'Kota Tasikmalaya dikenal luas sebagai salah satu sentra bordir, kelom geulis, dan anyaman mendong di Jawa Barat.',
-                'Masjid Agung Kota Tasikmalaya berdiri di kawasan pusat kota dekat Alun-Alun dan menjadi salah satu titik kumpul warga.',
-                'Situ Gede di Kecamatan Mangkubumi menjadi salah satu danau sekaligus kawasan wisata alam yang lekat dengan warga Tasikmalaya.',
-                'Kuliner khas seperti kupat tahu, nasi TO, dan rangginang mudah ditemukan di berbagai sudut kota dari pagi hingga malam.'
-            ];
-            let factIdx = 0;
-            const elFact = document.getElementById('tasik-fun-fact');
-            const btnFact = document.getElementById('tasik-fact-next');
-            if (elFact && btnFact) {
-                elFact.textContent = faktaTasik[factIdx];
-                btnFact.addEventListener('click', () => {
-                    factIdx = (factIdx + 1) % faktaTasik.length;
-                    elFact.textContent = faktaTasik[factIdx];
-                });
+                const hari = namaHari[now.getDay()];
+                const tgl = now.getDate();
+                const bln = namaBulan[now.getMonth()];
+                const thn = now.getFullYear();
+                if (dateEl) dateEl.textContent = `${hari}, ${tgl} ${bln} ${thn}`;
+            }
+            updateClockAndDate();
+            setInterval(updateClockAndDate, 15000);
+
+            async function loadTasikWeather() {
+                const tempEl = document.getElementById('tasik-weather-temp');
+                const wDescEl = document.getElementById('tasik-weather-desc');
+
+                if (!tempEl || !wDescEl) return;
+
+                try {
+                    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-7.3274&longitude=108.2207&current=temperature_2m,weather_code&timezone=Asia%2FJakarta';
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error('Gagal mengambil data cuaca');
+                    }
+
+                    const data = await response.json();
+                    const temperature = data.current.temperature_2m;
+                    const weatherCode = data.current.weather_code;
+
+                    const weatherDescriptions = {
+                        0: 'Cerah',
+                        1: 'Cerah berawan',
+                        2: 'Berawan sebagian',
+                        3: 'Berawan',
+                        45: 'Berkabut',
+                        48: 'Kabut tebal',
+                        51: 'Gerimis ringan',
+                        53: 'Gerimis',
+                        55: 'Gerimis lebat',
+                        61: 'Hujan ringan',
+                        63: 'Hujan sedang',
+                        65: 'Hujan lebat',
+                        71: 'Salju ringan',
+                        73: 'Salju sedang',
+                        75: 'Salju lebat',
+                        80: 'Hujan lokal',
+                        81: 'Hujan sedang',
+                        82: 'Hujan deras',
+                        95: 'Hujan petir',
+                        96: 'Hujan petir dan es',
+                        99: 'Hujan petir dan es lebat'
+                    };
+
+                    tempEl.textContent = Math.round(temperature) + '°C';
+                    wDescEl.textContent = weatherDescriptions[weatherCode] || 'Kondisi cuaca diperbarui';
+                } catch (error) {
+                    if (wDescEl) wDescEl.textContent = 'Data cuaca tidak tersedia';
+                    console.error(error);
+                }
             }
 
-            fetch('https://api.open-meteo.com/v1/forecast?latitude=-7.3274&longitude=108.2207&current=temperature_2m,weather_code&timezone=Asia%2FJakarta')
-                .then(r => r.json())
-                .then(d => {
-                    if (d && d.current) {
-                        const tEl = document.getElementById('tasik-weather-temp');
-                        const wEl = document.getElementById('tasik-weather-desc');
-                        if (tEl) tEl.textContent = Math.round(d.current.temperature_2m) + '°C';
-                        if (wEl) wEl.textContent = 'Kota Tasikmalaya';
+            loadTasikWeather();
+            setInterval(loadTasikWeather, 15 * 60 * 1000);
+
+            function pilihSholatBerikutnya(timings) {
+                const daftar = [
+                    { nama: 'Subuh', waktu: timings.Fajr },
+                    { nama: 'Dzuhur', waktu: timings.Dhuhr },
+                    { nama: 'Ashar', waktu: timings.Asr },
+                    { nama: 'Maghrib', waktu: timings.Maghrib },
+                    { nama: 'Isya', waktu: timings.Isha }
+                ];
+
+                const now = new Date();
+                const menitSekarang = now.getHours() * 60 + now.getMinutes();
+
+                for (const item of daftar) {
+                    if (!item.waktu) continue;
+                    const bersih = item.waktu.split(' ')[0];
+                    const [h, m] = bersih.split(':').map(Number);
+                    if ((h * 60 + m) >= menitSekarang) {
+                        return { nama: item.nama, waktu: bersih };
+                    }
+                }
+                const subuhBesok = (timings.Fajr || '04:15').split(' ')[0];
+                return { nama: 'Subuh', waktu: subuhBesok };
+            }
+
+            fetch('https://api.aladhan.com/v1/timingsByCity?city=Tasikmalaya&country=Indonesia&method=20')
+                .then((res) => res.json())
+                .then((json) => {
+                    if (json && json.data && json.data.timings) {
+                        const next = pilihSholatBerikutnya(json.data.timings);
+                        if (prayerTimeEl) prayerTimeEl.textContent = next.waktu;
+                        if (prayerNameEl) prayerNameEl.textContent = `${next.nama} • Tasik`;
                     }
                 })
-                .catch(() => {});
+                .catch(() => {
+                    if (prayerTimeEl) prayerTimeEl.textContent = '18:05';
+                    if (prayerNameEl) prayerNameEl.textContent = 'Maghrib • Tasik';
+                });
         })();
+    </script>
+    <script>
+        (function () {
+            const faktaTasik = [
+                "Kota Tasikmalaya dikenal luas sebagai salah satu sentra bordir, kelom geulis, dan anyaman mendong di Jawa Barat.",
+                "Masjid Agung Kota Tasikmalaya berdiri di kawasan pusat kota dekat Alun-Alun dan menjadi salah satu titik kumpul warga.",
+                "Situ Gede di Kecamatan Mangkubumi menjadi salah satu danau sekaligus kawasan wisata alam yang lekat dengan warga Tasikmalaya.",
+                "Kuliner khas seperti kupat tahu, nasi TO, dan rangginang mudah ditemukan di berbagai sudut kota dari pagi hingga malam.",
+                "Kota Tasikmalaya terbagi ke dalam 10 kecamatan, di antaranya Cihideung, Tawang, Bungursari, Indihiang, dan Mangkubumi."
+            ];
 
-        window.addEventListener('DOMContentLoaded', () => {
-            renderPromoCards();
-            renderAll();
-            updateCartCount();
-            refreshIcons();
-        });
+            const elFact = document.getElementById("tasik-fun-fact");
+            const btnNext = document.getElementById("tasik-fact-next");
+            if (!elFact || !btnNext || faktaTasik.length === 0) return;
+
+            const hariKe = Math.floor(Date.now() / 86400000);
+            let idx = hariKe % faktaTasik.length;
+            elFact.textContent = faktaTasik[idx];
+
+            btnNext.addEventListener("click", function () {
+                idx = (idx + 1) % faktaTasik.length;
+                elFact.textContent = faktaTasik[idx];
+            });
+        })();
+    </script>
+    <script>
+        (function () {
+            const kursTextEl = document.getElementById('tasik-kurs-multi');
+            const kursBtnEl = document.getElementById('tasik-kurs-refresh');
+            const kursUpdatedEl = document.getElementById('tasik-kurs-updated');
+            if (!kursTextEl) return;
+
+            function formatIdr(angka) {
+                return new Intl.NumberFormat('id-ID', {
+                    style: 'currency',
+                    currency: 'IDR',
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 0
+                }).format(angka);
+            }
+
+            function formatJamSekarang() {
+                const now = new Date();
+                const jam = String(now.getHours()).padStart(2, '0');
+                const menit = String(now.getMinutes()).padStart(2, '0');
+                return `• Update ${jam}:${menit} WIB`;
+            }
+
+            function renderKursChips(items) {
+                kursTextEl.innerHTML = items.map((item) => `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
+                        <span class="text-[11px] font-bold tracking-wide text-slate-400">${item.code}</span>
+                        <strong class="font-extrabold ${item.color}">${item.value}</strong>
+                    </span>
+                `).join('') + `<span class="text-[11px] text-slate-400 ml-0.5">(referensi)</span>`;
+            }
+
+            async function loadKursMulti() {
+                kursTextEl.innerHTML = '<span class="text-slate-300">Memuat kurs referensi ke Rupiah...</span>';
+                if (kursUpdatedEl) kursUpdatedEl.textContent = '';
+
+                try {
+                    const res = await fetch('https://open.er-api.com/v6/latest/USD');
+                    if (!res.ok) {
+                        throw new Error('Gagal mengambil data kurs');
+                    }
+                    const data = await res.json();
+                    const rates = data && data.rates;
+                    const usdToIdr = rates && Number(rates.IDR);
+                    const usdToSgd = rates && Number(rates.SGD);
+                    const usdToSar = rates && Number(rates.SAR);
+
+                    if (!usdToIdr || !usdToSgd || !usdToSar) {
+                        throw new Error('Data kurs belum lengkap');
+                    }
+
+                    const sgdToIdr = usdToIdr / usdToSgd;
+                    const sarToIdr = usdToIdr / usdToSar;
+
+                    renderKursChips([
+                        { code: 'USD', value: formatIdr(usdToIdr), color: 'text-white' },
+                        { code: 'SGD', value: `~${formatIdr(sgdToIdr)}`, color: 'text-emerald-300' },
+                        { code: 'SAR', value: `~${formatIdr(sarToIdr)}`, color: 'text-amber-300' }
+                    ]);
+
+                    if (kursUpdatedEl) {
+                        kursUpdatedEl.textContent = formatJamSekarang();
+                    }
+                } catch (err) {
+                    kursTextEl.innerHTML = '<span class="text-slate-300">Kurs referensi belum tersedia saat ini.</span>';
+                    if (kursUpdatedEl) kursUpdatedEl.textContent = '';
+                    console.error(err);
+                }
+            }
+
+            loadKursMulti();
+            setInterval(loadKursMulti, 30 * 60 * 1000);
+
+            if (kursBtnEl) {
+                kursBtnEl.addEventListener('click', loadKursMulti);
+            }
+        })();
     </script>
 </body>
 </html>
