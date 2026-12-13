@@ -849,7 +849,25 @@
             }
             return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message || '');
         }
+// Letaknya tepat di bawah blok ini:
+        function buildSekotasWaLink(rawPhone, message) {
+            let digits = String(rawPhone ?? '').replace(/\D+/g, '');
+            if (!digits) return '#';
+            if (digits.startsWith('0')) {
+                digits = '62' + digits.slice(1);
+            }
+            return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message || '');
+        }
 
+        // === TIMPA MULAI DARI SINI ===
+        let infoList = [];
+        let marketList = [{"id":6,"name":"Set Cangkir \u0026 Teko Keramik Tanah Liat"...
+        let serviceDirectory = [];
+        let commentsList = [];
+        // === SAMPAI SINI ===
+
+        // Letaknya tepat di atas baris ini:
+        let sekotasCart = {};
         let infoList = [];
         let marketList = [{"id":6,"name":"Set Cangkir \u0026 Teko Keramik Tanah Liat","category":"Kerajinan \u0026 Produk Lokal","price":145000,"seller":"Gerabah Asri","area":"Barat","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1610701596007-11502861dcfa?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Satu set berisi 1 teko dan 4 cangkir keramik glasir food-grade hasil karya perajin lokal wilayah Barat. Menjaga kehangatan teh dan kopi lebih lama."},{"id":5,"name":"Jasa Kurir Lokal \u0026 Antar Paket Sehari Sampai","category":"Jasa Harian \u0026 Kurir","price":10000,"seller":"KilatWarga Express","area":"Pusat Kota","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1580674285054-bed31e145f59?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Layanan antar dokumen, makanan, dan paket UMKM dalam kota. Tarif flat mulai Rp 10.000 jarak dekat, amanah, dan bisa bayar di tempat (COD)."},{"id":4,"name":"Kopi Arabika Gunung Lokal 250gr (Sangrai Medium)","category":"Kuliner \u0026 Sembako","price":65000,"seller":"Kedai Sangrai Warga","area":"Utara","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1559525839-b184a4d698c7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Biji kopi pilihan dari kebun dataran tinggi setempat. Tersedia dalam bentuk biji utuh (whole bean) atau giling halus\/sedang sesuai alat seduh Anda."},{"id":3,"name":"Tas Anyaman Bambu \u0026 Rotan Buatan Tangan","category":"Kerajinan \u0026 Produk Lokal","price":115000,"seller":"Kriya Nusantara","area":"Timur","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1590874103328-eac38a683ce7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Tas anyaman halus dengan lapisan kain katun di bagian dalam. Cocok untuk belanja harian, hampers lebaran, maupun suvenir khas daerah. Menerima pesanan custom."},{"id":2,"name":"Paket Sambal Roa \u0026 Lauk Kering Rumahan (3 Botol)","category":"Kuliner \u0026 Sembako","price":55000,"seller":"Dapur Mbok Darmi","area":"Pusat Kota","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1596040033229-a9821ebd058d?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Dibuat segar setiap pagi dengan cabai pilihan dan ikan asap berkualitas. Tahan hingga 3 minggu di suhu ruang, praktis untuk stok lauk keluarga atau bekal perjalanan."},{"id":1,"name":"Beras Pandan Wangi Organik 5kg (Panen Petani Lokal)","category":"Kuliner \u0026 Sembako","price":74000,"seller":"Tani Sejahtera","area":"Selatan","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1586201375761-83865001e31c?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Beras pulen wangi alami tanpa pemutih dan pengawet, langsung dari penggilingan petani lokal. Gratis ongkir untuk area Selatan dan Pusat Kota minimal pembelian 2 karung."}];
         let serviceDirectory = [];
