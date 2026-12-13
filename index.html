@@ -92,7 +92,8 @@
                         <i data-lucide="shopping-bag" class="w-4 h-4 shrink-0"></i>
                         <span>Pasar Warga</span>
                     </a>
-                    <a href="lensa_warga.php"
+                    <a href="#info-daerah"
+                       onclick="showToast('Halaman Lensa Warga memerlukan server PHP/MySQL.'); return false;"
                        class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-emerald-700 hover:bg-emerald-50/70 whitespace-nowrap transition-colors">
                         <i data-lucide="camera" class="w-4 h-4"></i>
                         <span>Lensa Warga</span>
@@ -103,7 +104,7 @@
                     </a>
 
                     <div class="hidden 2xl:flex items-center gap-1.5">
-
+                        
                     </div>
 
                     <button
@@ -151,31 +152,30 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 relative z-10">
             <div class="grid lg:grid-cols-12 gap-8 items-center">
                 <div class="lg:col-span-7 space-y-4">
-                    <div id="headline-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                        Berita Utama &bull; Kota Tasikmalaya
+                        Berita Utama • Kabar Internasional
                     </div>
 
                     <!-- Foto Headline Utama 16:9 penuh di atas judul -->
                     <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-800 border border-slate-700/80 shadow-lg">
                         <img
-                            id="headline-img"
-                            src="uploads/berita/foto_berita.jpg"
-                            alt="Kabar Wilayah & Pasar Warga Kota Tasikmalaya."
+                            src="uploads/berita/headline_20261211_035041_4106dac9.jpg"
+                            alt="Elon Musk : AS Terancam Bangkrut ! Apa Sebab nya ?"
                             onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
                             class="w-full aspect-video object-cover"
                         >
                     </div>
 
                     <h1 class="text-2xl sm:text-4xl lg:text-[40px] font-extrabold tracking-tight leading-tight">
-                        <span id="headline-title-top">Kabar Wilayah &amp; Pasar Warga</span>
-                        <span id="headline-title-bottom" class="block text-3xl sm:text-5xl lg:text-[40px] text-emerald-400 mt-1">
-                            Kota Tasikmalaya.
-                        </span>
+                        Elon Musk : AS Terancam Bangkrut !
+                            <span class="block text-3xl sm:text-5xl lg:text-[40px] text-emerald-400 mt-1">
+                                Apa Sebab nya ?
+                            </span>
                     </h1>
 
-                    <p id="headline-summary" class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
-                        Info wilayah terkini, pasar UMKM, dan jasa lokal se-Kota Tasikmalaya (Cihideung, Tawang, Bungursari, Indihiang &amp; sekitarnya) yang langsung nyambung ke WhatsApp.
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl leading-relaxed">
+                        Dikutip dari Kompas.com , Pengusaha sukses pemilik X ( Twitter ) dan Space X sekaligus CEO Tesla ini mengatakan ,bahwa Amerika berada diambang kebangkrutan . Jika tidak mengambil langkah dan kebijakan  untuk mengatasi persoalan ini . Peringatan itu disampaikan Musk dalam sebuah wawancara bersama Tim Pool .
                     </p>
 
                     <div class="pt-1 flex flex-wrap items-center gap-2">
@@ -189,7 +189,8 @@
                             </svg>
                         </button>
 
-                        <a id="headline-admin-link" href="admin/login.php"
+                        <a href="#info-daerah"
+                           onclick="showToast('Panel Admin memerlukan server PHP.'); return false;"
                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-semibold transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-emerald-400">
                                 <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
@@ -214,135 +215,130 @@
                             <div id="tasik-prayer-name" class="text-xs text-slate-300 mt-1 truncate" title="Jadwal Sholat Kota Tasikmalaya">Subuh &bull; Tasik</div>
                         </div>
 
-                        <!-- Grid 3: Jam & Tanggal Real-Time -->
+                        <!-- Grid 3: Jam Real-Time & Tanggal -->
                         <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl p-4 text-center flex flex-col justify-center">
-                            <div id="tasik-live-clock" class="text-2xl sm:text-3xl font-extrabold text-sky-400">20:24</div>
-                            <div id="tasik-live-date" class="text-xs text-slate-300 mt-1 truncate">Sab, 5 Des 2026</div>
+                            <div id="tasik-live-clock" class="text-2xl sm:text-3xl font-extrabold text-amber-400">--:--</div>
+                            <div id="tasik-live-date" class="text-xs text-slate-300 mt-1 truncate" title="Waktu & Tanggal Sekarang">Memuat...</div>
                         </div>
                     </div>
 
-                    <!-- Strip Fakta Singkat Kota Tasikmalaya -->
-                    <!-- Kartu 1 -->
-                    <div class="bg-slate-800/70 border border-slate-700/80 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <!-- Grid 4: Fakta Menarik Kota Tasikmalaya -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl px-4 py-3.5 flex items-center justify-between gap-3">
                         <div class="min-w-0">
-                            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Fakta Singkat Tasik</div>
-                            <div id="tasik-fun-fact" class="text-sm sm:text-base text-slate-100 mt-1 leading-relaxed">
-                                Kota Tasikmalaya dikenal luas sebagai salah satu sentra bordir, kelom geulis, dan anyaman mendong di Jawa Barat.
-                            </div>
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Tahukah Kamu? &bull; Kota Tasikmalaya</div>
+                            <p id="tasik-fact-text" class="text-xs sm:text-sm text-slate-200 mt-1 leading-snug">Kota Tasikmalaya dijuluki Sang Mutiara dari Priangan Timur sekaligus pusat kerajinan Payung Geulis, Kelom Geulis, dan Bordir.</p>
                         </div>
-                        <button type="button" id="tasik-fact-next" class="self-start sm:self-center shrink-0 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-slate-700/80 hover:bg-slate-700 text-slate-100 transition cursor-pointer">
-                            Fakta Lain
+                        <button type="button" id="tasik-fact-next" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-700/80 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer" title="Fakta berikutnya">
+                            Lainnya &rarr;
                         </button>
                     </div>
 
-                    <!-- Kartu 2: Kurs Referensi Valas -->
-                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-emerald-500/25 hover:border-emerald-400/45 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                                    Kurs Referensi Valas
-                                </span>
-                                <span id="tasik-kurs-updated" class="text-[11px] text-slate-400"></span>
+                    <!-- Grid 5: Kurs Valuta Asing Harian -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl px-4 py-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Kurs Valuta Asing &bull; Estimasi Rupiah</div>
+                            <div id="fx-rate-status" class="text-[10px] text-slate-400">Memuat kurs...</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-2">
+                                <div class="text-[11px] font-bold text-slate-300">USD &rarr; IDR</div>
+                                <div id="fx-usd-idr" class="text-xs sm:text-sm font-extrabold text-white mt-0.5">--</div>
                             </div>
-
-                            <div id="tasik-kurs-multi" class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
-                                <span class="text-slate-300">Memuat kurs referensi ke Rupiah...</span>
+                            <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-2">
+                                <div class="text-[11px] font-bold text-slate-300">SAR &rarr; IDR</div>
+                                <div id="fx-sar-idr" class="text-xs sm:text-sm font-extrabold text-amber-300 mt-0.5">--</div>
+                            </div>
+                            <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl p-2">
+                                <div class="text-[11px] font-bold text-slate-300">MYR &rarr; IDR</div>
+                                <div id="fx-myr-idr" class="text-xs sm:text-sm font-extrabold text-emerald-300 mt-0.5">--</div>
                             </div>
                         </div>
-
-                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
-                            <div>
-                                <div id="promo-valas-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Sponsor Valas</div>
-                                <div id="promo-valas-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">PT Valas Tasik Sejahtera</div>
-                                <div id="promo-valas-addr" class="text-[11px] text-slate-400 leading-snug">Jl. HZ. Mustofa No. 12, Tasikmalaya</div>
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-700/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Supported By</div>
+                                <div class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">SEKOTAK</div>
+                                <div class="text-[11px] text-slate-400 leading-snug">Jl. HZ. Mustofa No. 12, Tasikmalaya</div>
                             </div>
-                            <a id="promo-valas-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20kurs%20dan%20penempatan%20sponsor%20valas%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <a href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20kurs%20dan%20penempatan%20sponsor%20valas%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
                                 <span>WhatsApp</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Kartu 3: Paket Umroh -->
-                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-slate-700/80 hover:border-emerald-400/40 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                                    Paket Umroh &bull; Tasikmalaya
+                    <!-- Grid 6: Info Umroh & Travel (Tepat di bawah Kurs Valuta Asing) -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl px-4 py-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Info Umroh &amp; Travel</div>
+                            <span class="text-[10px] text-slate-400">Tasikmalaya &amp; Priangan</span>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                            <div class="min-w-0 text-xs text-slate-200 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span>
+                                    <span class="text-[11px] font-bold tracking-wide text-slate-400">PROGRAM</span>
+                                    <strong class="font-bold text-white">Reguler 9 Hari</strong>
                                 </span>
-                                <span class="text-[11px] text-slate-400">&bull; Info &amp; Penawaran</span>
-                            </div>
-
-                            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
-                                    <span id="promo-umroh-prog-label" class="text-[11px] font-bold tracking-wide text-slate-400">PROGRAM</span>
-                                    <strong id="promo-umroh-prog-val" class="font-bold text-white">Reguler 9 Hari</strong>
+                                <span class="text-slate-600">&bull;</span>
+                                <span>
+                                    <span class="text-[11px] font-bold tracking-wide text-slate-400">MULAI</span>
+                                    <strong class="font-extrabold text-emerald-300">Rp 28 Jutaan</strong>
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
-                                    <span id="promo-umroh-price-label" class="text-[11px] font-bold tracking-wide text-slate-400">MULAI</span>
-                                    <strong id="promo-umroh-price-val" class="font-extrabold text-emerald-300">Rp 28 Jutaan</strong>
-                                </span>
-                                <span id="promo-umroh-note" class="text-[11px] text-slate-400">(contoh estimasi / info mitra)</span>
+                                <span class="text-[11px] text-slate-400">(contoh estimasi / info mitra)</span>
                             </div>
                         </div>
-
-                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
-                            <div>
-                                <div id="promo-umroh-sponsor-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Umroh</div>
-                                <div id="promo-umroh-sponsor-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
-                                <div id="promo-umroh-sponsor-addr" class="text-[11px] text-slate-400 leading-snug">Wilayah Kota Tasikmalaya</div>
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-700/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Umroh</div>
+                                <div class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
+                                <div class="text-[11px] text-slate-400 leading-snug">Wilayah Kota Tasikmalaya</div>
                             </div>
-                            <a id="promo-umroh-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20paket%20umroh%20%2F%20kerja%20sama%20mitra%20umroh%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <a href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20paket%20umroh%20%2F%20kerja%20sama%20mitra%20umroh%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
                                 <span>WhatsApp</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </div>
 
-                    <!-- Kartu 4: Info Hotel & Penginapan -->
-                    <div class="min-w-0 relative overflow-hidden bg-gradient-to-r from-slate-800/90 via-slate-800/75 to-emerald-950/50 border border-slate-700/80 hover:border-emerald-400/40 rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm transition">
-                        <div class="min-w-0 flex-1">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                                    Info Hotel &amp; Penginapan
+                    <!-- Grid 7: Info Hotel & Penginapan (Tepat di bawah Info Umroh & Travel) -->
+                    <div class="bg-slate-800/80 border border-slate-700/80 rounded-2xl px-4 py-3.5">
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Info Hotel &amp; Penginapan</div>
+                            <span class="text-[10px] text-slate-400">Kota Tasikmalaya</span>
+                        </div>
+                        <div class="bg-slate-900/70 border border-slate-700/70 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+                            <div class="min-w-0 text-xs text-slate-200 flex flex-wrap items-center gap-x-2 gap-y-1">
+                                <span>
+                                    <span class="text-[11px] font-bold tracking-wide text-slate-400">TIPE</span>
+                                    <strong class="font-bold text-white">Hotel &amp; Transit</strong>
                                 </span>
-                                <span class="text-[11px] text-slate-400">&bull; Kota Tasikmalaya</span>
-                            </div>
-
-                            <div class="mt-2 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-200">
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
-                                    <span id="promo-hotel-type-label" class="text-[11px] font-bold tracking-wide text-slate-400">TIPE</span>
-                                    <strong id="promo-hotel-type-val" class="font-bold text-white">Hotel &amp; Transit</strong>
+                                <span class="text-slate-600">&bull;</span>
+                                <span>
+                                    <span class="text-[11px] font-bold tracking-wide text-slate-400">AKSES</span>
+                                    <strong class="font-extrabold text-emerald-300">Pusat Kota &amp; Sekitarnya</strong>
                                 </span>
-                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
-                                    <span id="promo-hotel-access-label" class="text-[11px] font-bold tracking-wide text-slate-400">AKSES</span>
-                                    <strong id="promo-hotel-access-val" class="font-extrabold text-emerald-300">Pusat Kota &amp; Sekitarnya</strong>
-                                </span>
-                                <span id="promo-hotel-note" class="text-[11px] text-slate-400">(info direktori / mitra)</span>
+                                <span class="text-[11px] text-slate-400">(info direktori / mitra)</span>
                             </div>
                         </div>
-
-                        <div class="sm:text-right sm:border-l sm:border-slate-700/80 sm:pl-4 shrink-0 flex flex-col sm:items-end gap-1.5">
-                            <div>
-                                <div id="promo-hotel-sponsor-label" class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Hotel</div>
-                                <div id="promo-hotel-sponsor-name" class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
-                                <div id="promo-hotel-sponsor-addr" class="text-[11px] text-slate-400 leading-snug">Kota Tasikmalaya</div>
+                        <div class="mt-2.5 pt-2.5 border-t border-slate-700/70 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="text-[10px] font-semibold uppercase tracking-wider text-amber-300">Mitra Hotel</div>
+                                <div class="text-xs sm:text-sm font-bold text-white mt-0.5 leading-snug">Slot Mitra Tersedia</div>
+                                <div class="text-[11px] text-slate-400 leading-snug">Kota Tasikmalaya</div>
                             </div>
-                            <a id="promo-hotel-wa" href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20hotel%20%2F%20penempatan%20mitra%20penginapan%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
-                                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <a href="https://wa.me/6282124708893?text=Halo%2C%20saya%20ingin%20menanyakan%20info%20hotel%20%2F%20penempatan%20mitra%20penginapan%20di%20SEKOTAS." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">
                                 <span>WhatsApp</span>
+                                <span aria-hidden="true">&rarr;</span>
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Filter Area Dinamis dari Tabel wilayah -->
+            <!-- Filter Wilayah Global -->
             <div class="mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-2 text-sm text-slate-300 shrink-0">
                     <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400"></i>
-                    <a href="info_loker.php" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition-colors shrink-0">
+                    <a href="#info-daerah" onclick="showToast('Halaman Info Loker memerlukan server PHP/MySQL.'); return false;" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold transition-colors shrink-0">
                         <i data-lucide="briefcase" class="w-4 h-4 text-amber-400"></i>
                         <span>Info Loker</span>
                     </a>
@@ -352,67 +348,81 @@
                         Semua Area
                     </button>
                     <button type="button" data-area="Pusat Kota" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
-                        Pusat Kota
+                        Cihideung
                     </button>
                     <button type="button" data-area="Utara" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
-                        Wilayah Utara
+                        Tawang
                     </button>
                     <button type="button" data-area="Selatan" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
-                        Wilayah Selatan
-                    </button>
-                    <button type="button" data-area="Barat" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
-                        Wilayah Barat
+                        Cipedes
                     </button>
                     <button type="button" data-area="Timur" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
-                        Wilayah Timur
+                        Indihiang
+                    </button>
+                    <button type="button" data-area="Barat" class="area-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white transition-all cursor-pointer shrink-0">
+                        Bungursari
                     </button>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- KONTEN UTAMA -->
+    <!-- MAIN CONTENT -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
 
-        <!-- BAGIAN 1: INFO DAERAH -->
+        <!-- BAGIAN 1: INFO DAERAH & KABAR WARGA -->
         <section id="info-daerah" class="scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
-                    <div class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
-                        <i data-lucide="radio" class="w-3.5 h-3.5"></i>
-                        Update Terkini Wilayah
+                    <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-1">
+                        <i data-lucide="radio" class="w-4 h-4"></i>
+                        <span>Kabar Wilayah</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Info Daerah &amp; Kabar Warga</h2>
-                    <p class="text-sm text-slate-600 mt-1">Pengumuman layanan publik, kondisi lalu lintas, cuaca, dan agenda kegiatan warga.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Info Daerah &amp; Pengumuman Warga
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">
+                        Pembaruan kondisi lingkungan, agenda warga, serta info penting terkini.
+                    </p>
                 </div>
+                <span id="info-counter" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-200/70 text-slate-700 self-start sm:self-auto">
+                    Menampilkan 0 info
+                </span>
             </div>
 
-            <div id="info-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+            <div id="info-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-            <div id="info-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center">
+            <div id="info-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center">
                 <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                     <i data-lucide="newspaper" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-base font-semibold text-slate-900">Belum ada kabar warga yang sesuai</h3>
-                <p class="text-sm text-slate-500 mt-1">Coba ubah filter wilayah atau kata kunci pencarian Anda.</p>
+                <h3 class="text-base font-bold text-slate-900">Belum ada info daerah yang cocok</h3>
+                <p class="text-sm text-slate-500 mt-1 mb-4">Coba ubah filter wilayah atau hapus kata kunci pencarian Anda.</p>
+                <button type="button" onclick="resetAllFilters()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer">
+                    Tampilkan Semua Wilayah
+                </button>
             </div>
         </section>
 
-        <!-- BAGIAN 2: PASAR WARGA -->
+        <!-- BAGIAN 2: PASAR WARGA (KATALOG PRODUK & UMKM LOKAL) -->
         <section id="pasar-warga" class="scroll-mt-24">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
                 <div>
-                    <div class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
-                        <i data-lucide="store" class="w-3.5 h-3.5"></i>
-                        Ekonomi Lokal
+                    <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-1">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                        <span>Ekonomi Warga</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Pasar Warga</h2>
-                    <p class="text-sm text-slate-600 mt-1">Belanja produk UMKM dan pesan jasa langsung ke tetangga tanpa perantara rumit.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Pasar Warga &amp; UMKM Lokal
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">
+                        Belanja langsung dari tetangga dan pelaku usaha daerah tanpa perantara rumit.
+                    </p>
                 </div>
 
-                <div id="market-category-group" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                     <button type="button" data-category="Semua" class="cat-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 text-white transition-all cursor-pointer shrink-0">
-                        Semua Produk
+                        Semua Kategori
                     </button>
                     <button type="button" data-category="Kuliner & Sembako" class="cat-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-white border border-slate-200 text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-all cursor-pointer shrink-0">
                         Kuliner &amp; Sembako
@@ -432,86 +442,96 @@
                 <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
                     <i data-lucide="shopping-bag" class="w-6 h-6"></i>
                 </div>
-                <h3 class="text-base font-semibold text-slate-900">Produk atau jasa tidak ditemukan</h3>
-                <p class="text-sm text-slate-500 mt-1 mb-4">Tidak ada item pada kategori atau wilayah yang dipilih.</p>
+                <h3 class="text-base font-bold text-slate-900">Produk atau jasa tidak ditemukan</h3>
+                <p class="text-sm text-slate-500 mt-1 mb-4">Tidak ada dagangan warga yang sesuai dengan filter area atau kategori saat ini.</p>
                 <button type="button" onclick="resetAllFilters()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl transition-colors cursor-pointer">
-                    Tampilkan Semua Produk
+                    Reset Filter Pasar
                 </button>
             </div>
         </section>
 
-        <!-- BAGIAN 3: DIREKTORI JASA -->
+        <!-- BAGIAN 3: DIREKTORI JASA & KURIR LOKAL -->
         <section id="direktori-jasa" class="scroll-mt-24">
-            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 lg:p-10 text-white">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7">
                     <div>
-                        <div class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
-                            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
-                            Kontak Cepat Warga
-                        </div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-slate-900">Direktori Jasa &amp; Kurir Lokal</h2>
-                        <p class="text-sm text-slate-600 mt-1">Penyedia jasa harian, kurir antar kota, dan layanan darurat di wilayah sekitar.</p>
+                        <span class="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-bold uppercase tracking-wider">
+                            <i data-lucide="wrench" class="w-4 h-4"></i>
+                            Direktori Kontak Cepat
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">
+                            Jasa Harian &amp; Kurir Warga Terpercaya
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-1">
+                            Butuh kurir paket dalam kota, servis AC, tukang ledeng, atau montir panggilan? Hubungi langsung via WhatsApp.
+                        </p>
                     </div>
+                    <button
+                        type="button"
+                        onclick="openPostModal()"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition-colors cursor-pointer shrink-0"
+                    >
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Daftarkan Jasa Anda
+                    </button>
                 </div>
 
-                <div id="service-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+                <div id="service-directory-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
             </div>
         </section>
 
-        <!-- BAGIAN 4: KATA WARGA -->
+        <!-- BAGIAN 4: KATA WARGA (KOLOM KOMENTAR & DISKUSI WARGA) -->
         <section id="kata-warga" class="scroll-mt-24">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
                 <div>
-                    <div class="inline-flex items-center gap-1.5 text-emerald-700 font-semibold text-xs uppercase tracking-wider mb-1">
-                        <i data-lucide="message-square-heart" class="w-3.5 h-3.5"></i>
-                        Aspirasi &amp; Diskusi Lingkungan
+                    <div class="flex items-center gap-2 text-emerald-700 font-bold text-xs uppercase tracking-wider mb-1">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>Ruang Interaksi</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Kata Warga</h2>
-                    <p class="text-sm text-slate-600 mt-1">Sampaikan pendapat, apresiasi lapak UMKM, atau tanggapi komentar warga sekitar.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                        Kata Warga
+                    </h2>
+                    <p class="text-slate-500 text-sm mt-1">
+                        Sampaikan komentar, masukan, rekomendasi lapak UMKM, atau tanya-jawab seputar lingkungan warga.
+                    </p>
                 </div>
-                <div class="text-xs font-semibold text-slate-500 bg-white border border-slate-200 px-3.5 py-2 rounded-xl self-start sm:self-auto">
-                    Total Suara: <span id="comment-total-count" class="text-emerald-700 font-bold">0</span> Komentar
-                </div>
+                <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 self-start sm:self-auto">
+                    <span id="comments-total-count">0</span> Komentar Warga
+                </span>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
                 <div class="lg:col-span-5 space-y-4">
-                    <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm">
-                        <h3 class="text-base font-bold text-slate-900 mb-1">Tulis Komentar Baru</h3>
-                        <p class="text-xs text-slate-500 mb-4">Komentar yang disetujui admin akan tampil sesuai wilayah yang dipilih.</p>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-900 mb-1">Tulis Komentar Anda</h3>
+                        <p class="text-xs text-slate-500 mb-4">Gunakan bahasa yang santun dan bermanfaat bagi sesama warga.</p>
 
                         <form id="form-kata-warga" class="space-y-3.5">
                             <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Warga *</label>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Warga</label>
                                 <input
                                     type="text"
-                                    id="comment-author"
                                     name="nama_warga"
                                     required
-                                    placeholder="Contoh: Kang Dedi / Ibu Sari"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none"
+                                    placeholder="Contoh: Ibu Rina / Kang Dedi"
+                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none"
                                 >
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah *</label>
-                                <select
-                                    id="comment-area"
-                                    name="wilayah"
-                                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white"
-                                >
-                                    <option value="Pusat Kota">Pusat Kota</option>
-                                    <option value="Utara">Wilayah Utara</option>
-                                    <option value="Selatan">Wilayah Selatan</option>
-                                    <option value="Barat">Wilayah Barat</option>
-                                    <option value="Timur">Wilayah Timur</option>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah</label>
+                                <select name="wilayah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white">
+                                    <option value="Pusat Kota">Cihideung</option>
+                                    <option value="Utara">Tawang</option>
+                                    <option value="Selatan">Cipedes</option>
+                                    <option value="Timur">Indihiang</option>
+                                    <option value="Barat">Bungursari</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Komentar *</label>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Komentar / Masukan</label>
                                 <textarea
-                                    id="comment-text"
                                     name="komentar"
                                     rows="3"
                                     required
@@ -530,10 +550,11 @@
                         </form>
                     </div>
 
-                    <div id="sekotas-payment-panel" class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
-                        <span class="text-xs sm:text-sm font-semibold text-slate-700">Sudah melakukan transfer DANA? <span id="sekotas-payment-order" class="font-bold text-emerald-700"></span> <span id="sekotas-payment-total" class="font-bold text-slate-900"></span></span>
+                    <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3">
+                        <span class="text-xs sm:text-sm font-semibold text-slate-700">Sudah melakukan transfer DANA?</span>
                         <a
-                            href="panel_pembayaran_dana.php"
+                            href="#info-daerah"
+                            onclick="showToast('Form unggah bukti pembayaran memerlukan server PHP/MySQL.'); return false;"
                             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition-colors shrink-0"
                         >
                             <i data-lucide="receipt" class="w-4 h-4"></i>
@@ -580,8 +601,8 @@
             <div class="p-6 space-y-4">
                 <div class="flex items-start justify-between gap-3 border-b border-slate-800 pb-3">
                     <div>
-                        <span id="modal-headline-badge" class="text-xs font-semibold text-emerald-400">Berita Utama &bull; Kota Tasikmalaya</span>
-                        <h3 id="modal-headline-title" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Kabar Wilayah &amp; Pasar Warga Kota Tasikmalaya.</h3>
+                        <span class="text-xs font-semibold text-emerald-400">Berita Utama • Kabar Internasional</span>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-white mt-0.5">Elon Musk : AS Terancam Bangkrut ! Apa Sebab nya ?</h3>
                     </div>
                     <button type="button" onclick="closeSekotasHeadline()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer">
                         <i data-lucide="x" class="w-5 h-5"></i>
@@ -589,15 +610,15 @@
                 </div>
                 <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-800 border border-slate-700/80">
                     <img
-                        id="modal-headline-img"
-                        src="uploads/berita/foto_berita.jpg"
-                        alt="Kabar Wilayah & Pasar Warga Kota Tasikmalaya."
+                        src="uploads/berita/headline_20261211_035041_4106dac9.jpg"
+                        alt="Elon Musk : AS Terancam Bangkrut ! Apa Sebab nya ?"
                         onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
                         class="w-full h-full object-cover"
                     >
                 </div>
                 <div class="text-sm text-slate-300 leading-relaxed space-y-3">
-                    <p id="modal-headline-body">Pantau perkembangan kabar lingkungan, agenda warga, promo UMKM lokal, dan layanan jasa terpercaya di seluruh wilayah Kota Tasikmalaya dalam satu ruang informasi yang terhubung langsung ke WhatsApp.</p>
+                    <p>Pernyataan ini keluar saat dia ditanya,  Apakah pemerintah AS masih memliki kesempatan untuk memperbaiki kondisi ekonomi negaranya  saat ini ?  Ohh Tidak , jawabnya singkat .  Namun , kemudian dia menyampaikan solusi untuk mengatasi hal tersebut , yakni dengan memangkas beberapa pengeluaran yang tidak perlu . Elon mengkawatirkan seiring dengan menurunnya tingkat kelahiran, pengangguran meningkat serta bertambahnya usia lanjut yang disinyalir akan berdampak pada kebangkrutan Amerika Serikat . <br />
+Kondisi tersebut berpotensi meningkat meningkatkan beban pemerintah untuk membiayai seluruh program jaminan sosial dan berbagai tunjangan bagi masyarakat. Dalam kesempatan itu Elon Musk juga menyampaikan solusi paling utama untuk mencegah timbulnya kebangkrutan nasional dengan cara melibatkan kecerdasan super dan robot, dan ini satu satunya cara yang tersedia.</p>
                 </div>
                 <div class="pt-2 flex justify-end">
                     <button type="button" onclick="closeSekotasHeadline()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold transition-colors cursor-pointer">
@@ -618,28 +639,30 @@
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
-                <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                <div class="w-full aspect-video rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
                     <img
                         id="modal-info-img"
                         src="uploads/berita/foto_berita.jpg"
                         alt="Foto Berita"
                         onerror="this.onerror=null;this.src='uploads/berita/foto_berita.jpg';"
-                        class="w-full h-full object-cover"
+                        class="w-full aspect-video object-cover"
                     >
                 </div>
-                <h3 id="modal-info-title" class="text-xl font-bold text-slate-900 leading-snug">Judul Kabar</h3>
-                <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 pb-3 border-b border-slate-100">
+                <h3 id="modal-info-title" class="text-xl font-extrabold text-slate-900 leading-snug">Judul Info</h3>
+                <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 pb-3 border-b border-slate-100">
                     <span class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i> <span id="modal-info-area">Area</span></span>
-                    <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> <span id="modal-info-time">Waktu</span></span>
-                    <span class="inline-flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400"></i> <span id="modal-info-author">Sumber</span></span>
+                    <span class="inline-flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5"></i> <span id="modal-info-time">Waktu</span></span>
+                    <span class="inline-flex items-center gap-1"><i data-lucide="user" class="w-3.5 h-3.5"></i> <span id="modal-info-author">Pelapor</span></span>
                 </div>
-                <div id="modal-info-body" class="text-sm text-slate-700 leading-relaxed space-y-3 max-h-64 overflow-y-auto pr-1 break-words"></div>
-                <div class="pt-3 flex items-center justify-end gap-3">
-                    <button type="button" onclick="shareCurrentInfo()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
+                <div id="modal-info-body" class="text-sm text-slate-700 leading-relaxed space-y-3 max-h-72 overflow-y-auto pr-1">
+                    Isi lengkap pengumuman...
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-2">
+                    <button type="button" onclick="shareCurrentInfo()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
                         <i data-lucide="share-2" class="w-4 h-4"></i>
-                        Salin Info
+                        Salin Ringkasan
                     </button>
-                    <button type="button" onclick="closeModal('info-detail-modal')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer">
+                    <button type="button" onclick="closeModal('info-detail-modal')" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors cursor-pointer">
                         Tutup
                     </button>
                 </div>
@@ -650,224 +673,145 @@
     <!-- MODAL 2: DETAIL PRODUK PASAR WARGA -->
     <div id="product-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200">
-            <div class="relative h-56 sm:h-64 bg-slate-100">
-                <img id="modal-prod-img" src="" alt="Foto Produk" class="w-full h-full object-cover">
-                <button type="button" onclick="closeModal('product-detail-modal')" class="absolute top-4 right-4 p-2 rounded-full bg-white/90 text-slate-800 hover:bg-white shadow-md transition-colors cursor-pointer">
+            <div class="relative h-56 sm:h-64 bg-slate-200">
+                <img id="modal-prod-img" src="" alt="Produk Warga" class="w-full h-full object-cover">
+                <button type="button" onclick="closeModal('product-detail-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/70 text-white hover:bg-slate-900 flex items-center justify-center transition-colors cursor-pointer">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
-                <span id="modal-prod-cat" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-slate-900/85 text-white text-xs font-semibold backdrop-blur-sm">
+                <span id="modal-prod-cat" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-white/95 backdrop-blur-sm text-slate-900 text-xs font-bold shadow-sm">
                     Kategori
                 </span>
             </div>
-            <div class="p-6 space-y-4">
-                <div class="flex items-start justify-between gap-4">
-                    <div>
-                        <h3 id="modal-prod-title" class="text-xl font-bold text-slate-900">Nama Produk</h3>
-                        <p id="modal-prod-price" class="text-lg font-extrabold text-emerald-600 mt-1">Rp 0</p>
-                    </div>
+            <div class="p-6 sm:p-7 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+                    <h3 id="modal-prod-title" class="text-xl font-extrabold text-slate-900">Nama Produk</h3>
+                    <div id="modal-prod-price" class="text-xl font-extrabold text-emerald-700 shrink-0">Rp 0</div>
                 </div>
                 <p id="modal-prod-desc" class="text-sm text-slate-600 leading-relaxed">
-                    Deskripsi lengkap produk UMKM.
+                    Deskripsi lengkap produk warga...
                 </p>
-                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 flex items-center justify-between text-xs sm:text-sm">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">
-                            <i data-lucide="store" class="w-4 h-4"></i>
+                <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                            <i data-lucide="store" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <div id="modal-prod-seller" class="font-bold text-slate-900">Nama Penjual</div>
-                            <div class="text-slate-500 flex items-center gap-1 text-xs">
+                            <div id="modal-prod-seller" class="text-sm font-bold text-slate-900">Nama Penjual</div>
+                            <div class="text-xs text-slate-500 flex items-center gap-1">
                                 <i data-lucide="map-pin" class="w-3 h-3 text-emerald-600"></i>
-                                <span id="modal-prod-area">Lokasi</span>
+                                <span id="modal-prod-area">Area</span>
                             </div>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 font-semibold text-xs">Siap Pesan</span>
+                    <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+                        Siap Pesan
+                    </span>
                 </div>
-                <div class="pt-2 flex flex-col sm:flex-row gap-2">
-                    <button type="button" id="modal-prod-add-cart" onclick="addCurrentProductToCart()" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl flex items-center justify-center gap-2 transition-colors cursor-pointer">
-                        <i data-lucide="shopping-basket" class="w-5 h-5"></i> Tambah ke Keranjang
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="button" onclick="closeModal('product-detail-modal')" class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer">
+                        Tutup
+                    </button>
+                    <button type="button" onclick="addCurrentProductToCart()" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer">
+                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                        Masukkan ke Keranjang
                     </button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- MODAL KERANJANG DAN CHECKOUT -->
-    <div id="sekotas-cart-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200">
-            <div class="p-5 sm:p-6 border-b border-slate-100 flex items-center justify-between">
-                <div><h3 class="text-xl font-extrabold text-slate-900">Keranjang Belanja</h3><p class="text-xs text-slate-500 mt-1">Produk dari beberapa penjual dapat dibayar dalam satu pesanan.</p></div>
-                <button type="button" onclick="closeModal('sekotas-cart-modal')" class="p-2 rounded-lg hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <!-- MODAL KERANJANG & CHECKOUT -->
+    <div id="sekotas-cart-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto p-6 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">Keranjang Pasar Warga</h3>
+                <button type="button" onclick="closeModal('sekotas-cart-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <div class="p-5 sm:p-6 space-y-5">
-                <div id="sekotas-cart-items" class="space-y-3"><p class="text-sm text-slate-500">Keranjang masih kosong.</p></div>
-                <div class="border-t border-slate-100 pt-4 flex items-center justify-between"><span class="font-bold text-slate-700">Subtotal</span><strong id="sekotas-cart-subtotal" class="text-lg text-emerald-700">Rp 0</strong></div>
-                <form id="sekotas-checkout-form" class="space-y-3" onsubmit="submitSekotasCheckout(event)">
-                    <h4 class="font-bold text-slate-900">Data Pemesan</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input name="nama_pelanggan" required maxlength="120" placeholder="Nama lengkap" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500">
-                        <input name="no_wa_pelanggan" required maxlength="25" placeholder="Nomor kontak / HP (08...)" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500">
-                    </div>
-                    <textarea name="alamat_pengiriman" required rows="2" maxlength="1000" placeholder="Alamat pengiriman / titik pengambilan" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500"></textarea>
-                    <textarea name="catatan" rows="2" maxlength="1000" placeholder="Catatan pesanan (opsional)" class="w-full border border-slate-200 rounded-xl px-3 py-3 text-sm focus:outline-none focus:border-emerald-500"></textarea>
-                    <p class="text-xs text-slate-500">Pesanan akan dicatat sebagai satu transaksi. Setelah itu, transfer ke DANA 3901082124708893 (GEKITEMA) dan isi acuan pesanan/barang di panel pembayaran.</p>
-                    <button id="sekotas-checkout-submit" type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Buat Pesanan</button>
-                    <p id="sekotas-checkout-message" class="text-sm" role="status"></p>
-                </form>
+            <div id="sekotas-cart-items" class="space-y-2.5"></div>
+            <div class="flex items-center justify-between text-sm font-bold border-t border-slate-100 pt-3">
+                <span>Subtotal Produk</span><span id="sekotas-cart-subtotal" class="text-emerald-700 text-base">Rp 0</span>
             </div>
+            <form id="sekotas-checkout-form" onsubmit="submitSekotasCheckout(event)" class="space-y-3 border-t border-slate-100 pt-3">
+                <input type="text" name="nama_pelanggan" required placeholder="Nama penerima" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <input type="tel" name="no_wa_pelanggan" required placeholder="No. WhatsApp (08...)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                    <select name="wilayah" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white"><option value="Pusat Kota">Cihideung</option><option value="Utara">Tawang</option><option value="Selatan">Cipedes</option><option value="Timur">Indihiang</option><option value="Barat">Bungursari</option></select>
+                </div>
+                <textarea name="alamat_pengiriman" rows="2" required placeholder="Alamat lengkap pengiriman" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm"></textarea>
+                <input type="text" name="catatan" placeholder="Catatan tambahan (opsional)" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
+                <div id="sekotas-checkout-message" class="text-sm"></div>
+                <button type="submit" id="sekotas-checkout-submit" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold cursor-pointer">Buat Pesanan</button>
+            </form>
         </div>
     </div>
 
-    <!-- MODAL 3: PASANG DAGANGAN / KIRIM INFO WARGA -->
+    <!-- MODAL 3: PASANG DAGANGAN / JASA -->
     <div id="post-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
-        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] flex flex-col">
-            <div class="px-6 pt-6 pb-4 border-b border-slate-100 flex items-center justify-between">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900">Publikasikan ke Sekotas</h3>
-                    <p class="text-xs text-slate-500">Kiriman Anda akan ditampilkan pada sesi browser ini (mode statis).</p>
-                </div>
-                <button type="button" onclick="closeModal('post-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 overflow-y-auto">
-                <form id="form-add-product" enctype="multipart/form-data" class="space-y-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto">
+            <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between pb-4 border-b border-slate-100">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Produk atau Jasa *</label>
-                        <input type="text" id="prod-name" name="nama_item" required placeholder="Contoh: Paket Nasi Liwet Tampah / Servis AC Panggilan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/20 text-sm outline-none">
+                        <h3 class="text-lg font-extrabold text-slate-900">Pasang Produk atau Jasa Warga</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Langsung tampil di Pasar Warga pada sesi browser ini.</p>
                     </div>
+                    <button type="button" onclick="closeModal('post-modal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
 
+                <form id="form-add-product" class="space-y-3.5 pt-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Produk atau Jasa</label>
+                        <input type="text" name="nama_item" required placeholder="Contoh: Keripik Pisang Lumer 250gr / Jasa Servis Kipas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                    </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori *</label>
-                            <select id="prod-category" name="kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
+                            <select name="kategori" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white">
                                 <option value="Kuliner & Sembako">Kuliner &amp; Sembako</option>
                                 <option value="Kerajinan & Produk Lokal">Kerajinan &amp; Produk Lokal</option>
                                 <option value="Jasa Harian & Kurir">Jasa Harian &amp; Kurir</option>
                             </select>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Harga (Rp) *</label>
-                            <input type="number" id="prod-price" name="harga" required min="500" placeholder="Contoh: 25000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Harga / Tarif Mulai (Rp)</label>
+                            <input type="number" name="harga" required min="1000" step="500" placeholder="25000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
                         </div>
                     </div>
-
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Penjual / Usaha *</label>
-                            <input type="text" id="prod-seller" name="nama_penjual" required placeholder="Contoh: Dapur Bu Rina" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Usaha / Penjual</label>
+                            <input type="text" name="nama_penjual" required placeholder="Contoh: Dapur Bu Ani" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Wilayah *</label>
-                            <select id="prod-area" name="wilayah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white">
-                                <option value="Pusat Kota">Pusat Kota</option>
-                                <option value="Utara">Wilayah Utara</option>
-                                <option value="Selatan">Wilayah Selatan</option>
-                                <option value="Barat">Wilayah Barat</option>
-                                <option value="Timur">Wilayah Timur</option>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Area</label>
+                            <select name="wilayah" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none bg-white">
+                                <option value="Pusat Kota">Cihideung</option>
+                                <option value="Utara">Tawang</option>
+                                <option value="Selatan">Cipedes</option>
+                                <option value="Timur">Indihiang</option>
+                                <option value="Barat">Bungursari</option>
                             </select>
                         </div>
                     </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Kontak Aktif *</label>
-                            <input type="tel" id="prod-wa" name="no_wa" required placeholder="Contoh: 081234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Produk (Opsional)</label>
-                            <input type="file" id="prod-foto" name="foto" accept="image/jpeg,image/png,image/webp" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100">
-                        </div>
-                    </div>
-
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat *</label>
-                        <textarea id="prod-desc" name="deskripsi" rows="2" required placeholder="Jelaskan keunggulan produk, jam buka, atau area jangkauan antar..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none"></textarea>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor WhatsApp Aktif (format 628...)</label>
+                        <input type="tel" name="no_wa" required placeholder="6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none">
                     </div>
-
-                    <button type="submit" class="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition-colors cursor-pointer">
-                        Kirim ke Pasar Warga
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi Singkat</label>
+                        <textarea name="deskripsi" rows="2" required placeholder="Jelaskan keunggulan produk, jam buka, atau area layanan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-emerald-600 text-sm outline-none"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl shadow-sm transition-colors cursor-pointer">
+                        Tayangkan Sekarang
                     </button>
                 </form>
             </div>
         </div>
     </div>
 
-    <!-- DATA STATIS UNTUK GITHUB PAGES -->
+    <!-- DATA STATIS & LOGIKA JAVASCRIPT -->
     <script>
-        const headlineData = {
-            badge: 'Berita Utama • Kota Tasikmalaya',
-            title_top: 'Kabar Wilayah & Pasar Warga',
-            title_bottom: 'Kota Tasikmalaya.',
-            summary: 'Info wilayah terkini, pasar UMKM, dan jasa lokal se-Kota Tasikmalaya (Cihideung, Tawang, Bungursari, Indihiang & sekitarnya) yang langsung nyambung ke WhatsApp.',
-            full_body: 'Pantau perkembangan kabar lingkungan, agenda warga, promo UMKM lokal, dan layanan jasa terpercaya di seluruh wilayah Kota Tasikmalaya dalam satu ruang informasi yang terhubung langsung ke WhatsApp.',
-            admin_url: 'admin/login.php',
-            foto_berita: 'uploads/berita/foto_berita.jpg'
-        };
-
-        const promoCards = {
-            valas: {
-                sponsor_label: 'Sponsor Valas',
-                sponsor_name: 'PT Valas Tasik Sejahtera',
-                sponsor_addr: 'Jl. HZ. Mustofa No. 12, Tasikmalaya',
-                wa_number: '6282124708893',
-                wa_text: 'Halo, saya ingin menanyakan info kurs dan penempatan sponsor valas di SEKOTAS.'
-            },
-            umroh: {
-                program_label: 'PROGRAM',
-                program_value: 'Reguler 9 Hari',
-                price_label: 'MULAI',
-                price_value: 'Rp 28 Jutaan',
-                note_text: '(contoh estimasi / info mitra)',
-                sponsor_label: 'Mitra Umroh',
-                sponsor_name: 'Slot Mitra Tersedia',
-                sponsor_addr: 'Wilayah Kota Tasikmalaya',
-                wa_number: '6282124708893',
-                wa_text: 'Halo, saya ingin menanyakan paket umroh / kerja sama mitra umroh di SEKOTAS.'
-            },
-            hotel: {
-                type_label: 'TIPE',
-                type_value: 'Hotel & Transit',
-                access_label: 'AKSES',
-                access_value: 'Pusat Kota & Sekitarnya',
-                note_text: '(info direktori / mitra)',
-                sponsor_label: 'Mitra Hotel',
-                sponsor_name: 'Slot Mitra Tersedia',
-                sponsor_addr: 'Kota Tasikmalaya',
-                wa_number: '6282124708893',
-                wa_text: 'Halo, saya ingin menanyakan info hotel / penempatan mitra penginapan di SEKOTAS.'
-            }
-        };
-
-        function buildSekotasWaLink(rawPhone, message) {
-            let digits = String(rawPhone ?? '').replace(/\D+/g, '');
-            if (!digits) return '#';
-            if (digits.startsWith('0')) {
-                digits = '62' + digits.slice(1);
-            }
-            return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message || '');
-        }
-// Letaknya tepat di bawah blok ini:
-        function buildSekotasWaLink(rawPhone, message) {
-            let digits = String(rawPhone ?? '').replace(/\D+/g, '');
-            if (!digits) return '#';
-            if (digits.startsWith('0')) {
-                digits = '62' + digits.slice(1);
-            }
-            return 'https://wa.me/' + digits + '?text=' + encodeURIComponent(message || '');
-        }
-
-        // === TIMPA MULAI DARI SINI ===
-        let infoList = [];
-        let marketList = [{"id":6,"name":"Set Cangkir \u0026 Teko Keramik Tanah Liat"...
-        let serviceDirectory = [];
-        let commentsList = [];
-        // === SAMPAI SINI ===
-
-        // Letaknya tepat di atas baris ini:
-        let sekotasCart = {};
         let infoList = [];
         let marketList = [{"id":6,"name":"Set Cangkir \u0026 Teko Keramik Tanah Liat","category":"Kerajinan \u0026 Produk Lokal","price":145000,"seller":"Gerabah Asri","area":"Barat","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1610701596007-11502861dcfa?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Satu set berisi 1 teko dan 4 cangkir keramik glasir food-grade hasil karya perajin lokal wilayah Barat. Menjaga kehangatan teh dan kopi lebih lama."},{"id":5,"name":"Jasa Kurir Lokal \u0026 Antar Paket Sehari Sampai","category":"Jasa Harian \u0026 Kurir","price":10000,"seller":"KilatWarga Express","area":"Pusat Kota","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1580674285054-bed31e145f59?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Layanan antar dokumen, makanan, dan paket UMKM dalam kota. Tarif flat mulai Rp 10.000 jarak dekat, amanah, dan bisa bayar di tempat (COD)."},{"id":4,"name":"Kopi Arabika Gunung Lokal 250gr (Sangrai Medium)","category":"Kuliner \u0026 Sembako","price":65000,"seller":"Kedai Sangrai Warga","area":"Utara","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1559525839-b184a4d698c7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Biji kopi pilihan dari kebun dataran tinggi setempat. Tersedia dalam bentuk biji utuh (whole bean) atau giling halus\/sedang sesuai alat seduh Anda."},{"id":3,"name":"Tas Anyaman Bambu \u0026 Rotan Buatan Tangan","category":"Kerajinan \u0026 Produk Lokal","price":115000,"seller":"Kriya Nusantara","area":"Timur","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1590874103328-eac38a683ce7?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Tas anyaman halus dengan lapisan kain katun di bagian dalam. Cocok untuk belanja harian, hampers lebaran, maupun suvenir khas daerah. Menerima pesanan custom."},{"id":2,"name":"Paket Sambal Roa \u0026 Lauk Kering Rumahan (3 Botol)","category":"Kuliner \u0026 Sembako","price":55000,"seller":"Dapur Mbok Darmi","area":"Pusat Kota","whatsapp":"6282124708893","image":"https:\/\/images.unsplash.com\/photo-1596040033229-a9821ebd058d?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Dibuat segar setiap pagi dengan cabai pilihan dan ikan asap berkualitas. Tahan hingga 3 minggu di suhu ruang, praktis untuk stok lauk keluarga atau bekal perjalanan."},{"id":1,"name":"Beras Pandan Wangi Organik 5kg (Panen Petani Lokal)","category":"Kuliner \u0026 Sembako","price":74000,"seller":"Tani Sejahtera","area":"Selatan","whatsapp":"628159558893","image":"https:\/\/images.unsplash.com\/photo-1586201375761-83865001e31c?auto=format\u0026fit=crop\u0026w=800\u0026q=80","desc":"Beras pulen wangi alami tanpa pemutih dan pengawet, langsung dari penggilingan petani lokal. Gratis ongkir untuk area Selatan dan Pusat Kota minimal pembelian 2 karung."}];
         let serviceDirectory = [];
@@ -882,67 +826,6 @@
             if (el) {
                 el.textContent = value;
             }
-        }
-
-        function hydrateStaticHeadlineAndPromo() {
-            const badgeEl = document.getElementById('headline-badge');
-            if (badgeEl) {
-                badgeEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>${escapeHTML(headlineData.badge)}`;
-            }
-            setTextSafe('headline-title-top', headlineData.title_top);
-            setTextSafe('headline-title-bottom', headlineData.title_bottom);
-            const summaryEl = document.getElementById('headline-summary');
-            if (summaryEl) {
-                summaryEl.innerHTML = escapeHTML(headlineData.summary).replace(/\n/g, '<br>');
-            }
-            const imgEl = document.getElementById('headline-img');
-            if (imgEl && headlineData.foto_berita) {
-                imgEl.src = headlineData.foto_berita;
-                imgEl.alt = `${headlineData.title_top} ${headlineData.title_bottom}`.trim();
-            }
-            const adminLink = document.getElementById('headline-admin-link');
-            if (adminLink && headlineData.admin_url) {
-                adminLink.setAttribute('href', headlineData.admin_url);
-            }
-
-            setTextSafe('modal-headline-badge', headlineData.badge);
-            setTextSafe('modal-headline-title', `${headlineData.title_top} ${headlineData.title_bottom}`.trim());
-            const modalBody = document.getElementById('modal-headline-body');
-            if (modalBody) {
-                modalBody.innerHTML = escapeHTML(headlineData.full_body).replace(/\n/g, '<br>');
-            }
-            const modalImg = document.getElementById('modal-headline-img');
-            if (modalImg && headlineData.foto_berita) {
-                modalImg.src = headlineData.foto_berita;
-            }
-
-            setTextSafe('promo-valas-label', promoCards.valas.sponsor_label);
-            setTextSafe('promo-valas-name', promoCards.valas.sponsor_name);
-            setTextSafe('promo-valas-addr', promoCards.valas.sponsor_addr);
-            const valasWa = document.getElementById('promo-valas-wa');
-            if (valasWa) valasWa.setAttribute('href', buildSekotasWaLink(promoCards.valas.wa_number, promoCards.valas.wa_text));
-
-            setTextSafe('promo-umroh-prog-label', promoCards.umroh.program_label);
-            setTextSafe('promo-umroh-prog-val', promoCards.umroh.program_value);
-            setTextSafe('promo-umroh-price-label', promoCards.umroh.price_label);
-            setTextSafe('promo-umroh-price-val', promoCards.umroh.price_value);
-            setTextSafe('promo-umroh-note', promoCards.umroh.note_text);
-            setTextSafe('promo-umroh-sponsor-label', promoCards.umroh.sponsor_label);
-            setTextSafe('promo-umroh-sponsor-name', promoCards.umroh.sponsor_name);
-            setTextSafe('promo-umroh-sponsor-addr', promoCards.umroh.sponsor_addr);
-            const umrohWa = document.getElementById('promo-umroh-wa');
-            if (umrohWa) umrohWa.setAttribute('href', buildSekotasWaLink(promoCards.umroh.wa_number, promoCards.umroh.wa_text));
-
-            setTextSafe('promo-hotel-type-label', promoCards.hotel.type_label);
-            setTextSafe('promo-hotel-type-val', promoCards.hotel.type_value);
-            setTextSafe('promo-hotel-access-label', promoCards.hotel.access_label);
-            setTextSafe('promo-hotel-access-val', promoCards.hotel.access_value);
-            setTextSafe('promo-hotel-note', promoCards.hotel.note_text);
-            setTextSafe('promo-hotel-sponsor-label', promoCards.hotel.sponsor_label);
-            setTextSafe('promo-hotel-sponsor-name', promoCards.hotel.sponsor_name);
-            setTextSafe('promo-hotel-sponsor-addr', promoCards.hotel.sponsor_addr);
-            const hotelWa = document.getElementById('promo-hotel-wa');
-            if (hotelWa) hotelWa.setAttribute('href', buildSekotasWaLink(promoCards.hotel.wa_number, promoCards.hotel.wa_text));
         }
 
         function saveSekotasCart() {
@@ -1008,43 +891,31 @@
 
             const form = event.currentTarget;
             const payload = Object.fromEntries(new FormData(form).entries());
-            let totalAmount = 0;
+            let total = 0;
+            const itemLines = [];
             items.forEach(row => {
-                const found = marketList.find(p => Number(p.id) === row.id);
-                if (found) totalAmount += Number(found.price) * row.jumlah;
+                const prod = marketList.find(p => Number(p.id) === row.id);
+                if (prod) {
+                    total += Number(prod.price) * row.jumlah;
+                    itemLines.push(`- ${prod.name} (${row.jumlah}x)`);
+                }
             });
 
-            const generatedOrderNo = 'SKT-' + String(Date.now()).slice(-6);
-            const buyerPhone = String(payload.no_wa_pelanggan || '').trim();
+            const orderCode = 'SKT-' + Date.now().toString().slice(-6);
             sekotasCart = {};
             saveSekotasCart();
             renderSekotasCart();
             form.reset();
 
             if (message) {
-                const orderRef = `<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-extrabold tracking-wide">${escapeHTML(generatedOrderNo)}</span>`;
-                message.className = 'text-sm text-emerald-700 font-semibold leading-relaxed';
-                message.innerHTML = `"SCREEN SHOOT" KODE PESANAN ANDA : ${orderRef} , Lakukan Pembayaran Ke DANA 3901082124708893 (GEKITEMA) . Kirim bukti pembayaran dengan meyertakan KODE PESANAN . Form Bukti Pembayaran terletak halaman paling bawah website sekotas`;
+                const orderRef = `<span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 font-extrabold tracking-wide">${escapeHTML(orderCode)}</span>`;
+                const waMsg = encodeURIComponent(`Halo Admin SEKOTAK, saya ingin konfirmasi pesanan:\nKode: ${orderCode}\nNama: ${payload.nama_pelanggan || ''}\nWilayah: ${payload.wilayah || ''}\nAlamat: ${payload.alamat_pengiriman || ''}\nPesanan:\n${itemLines.join('\n')}\nTotal: ${formatRupiah(total)}`);
+                message.className = 'text-sm text-emerald-700 font-semibold leading-relaxed space-y-2';
+                message.innerHTML = `<div>"SCREEN SHOOT" KODE PESANAN ANDA : ${orderRef} , Total: <strong>${escapeHTML(formatRupiah(total))}</strong>. Lakukan Pembayaran Ke DANA 3901082124708893 (GEKITEMA).</div><div><a href="https://wa.me/6282124708893?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">Kirim Detail Pesanan ke WhatsApp &rarr;</a></div>`;
             }
             if (button) {
                 button.textContent = 'Buat Pesanan';
                 button.disabled = false;
-            }
-
-            setTextSafe('sekotas-payment-order', generatedOrderNo);
-            setTextSafe('sekotas-payment-total', formatRupiah(totalAmount));
-
-            const proofPhoneEl = document.getElementById('sekotas-proof-phone');
-            const proofOrderEl = document.getElementById('sekotas-proof-order');
-            const paymentPanel = document.getElementById('sekotas-payment-panel');
-
-            if (proofPhoneEl && buyerPhone) proofPhoneEl.value = buyerPhone;
-            if (proofOrderEl && !proofOrderEl.value.trim()) {
-                proofOrderEl.placeholder = 'Tulis nama, jenis & jumlah barang untuk transfer DANA';
-            }
-            if (paymentPanel) {
-                paymentPanel.classList.remove('hidden');
-                paymentPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
         }
 
@@ -1092,292 +963,302 @@
                 style: 'currency',
                 currency: 'IDR',
                 minimumFractionDigits: 0
-            }).format(Number(number) || 0);
+            }).format(number);
         }
 
-        function getCategoryBadgeStyle(category) {
-            switch (category) {
-                case "Lalu Lintas & Jalan": return "bg-amber-100 text-amber-800 border-amber-200";
-                case "Layanan Publik": return "bg-sky-100 text-sky-800 border-sky-200";
-                case "Agenda & Bazar": return "bg-emerald-100 text-emerald-800 border-emerald-200";
-                case "Cuaca & Siaga": return "bg-rose-100 text-rose-800 border-rose-200";
-                default: return "bg-slate-100 text-slate-800 border-slate-200";
-            }
+        function formatAreaLabel(area) {
+            const map = {
+                "Pusat Kota": "Cihideung",
+                "Utara": "Tawang",
+                "Selatan": "Cipedes",
+                "Timur": "Indihiang",
+                "Barat": "Bungursari"
+            };
+            return map[area] || area;
         }
 
         function showToast(message) {
             const container = document.getElementById('toast-container');
-            if (!container) return;
             const toast = document.createElement('div');
-            toast.className = "pointer-events-auto flex items-center gap-2.5 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all duration-300 translate-y-2 opacity-0";
+            toast.className = 'bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 transition-all duration-300';
             toast.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span>${escapeHTML(message)}</span>`;
             container.appendChild(toast);
             refreshIcons();
-            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
-                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
                 setTimeout(() => toast.remove(), 300);
             }, 3200);
         }
 
+        function getCategoryBadgeStyle(category) {
+            switch (category) {
+                case "Lalu Lintas": return "bg-amber-100 text-amber-800 border-amber-200";
+                case "Agenda Warga": return "bg-sky-100 text-sky-800 border-sky-200";
+                case "Layanan Publik": return "bg-indigo-100 text-indigo-800 border-indigo-200";
+                case "Cuaca & Lingkungan": return "bg-teal-100 text-teal-800 border-teal-200";
+                default: return "bg-emerald-100 text-emerald-800 border-emerald-200";
+            }
+        }
+
         function renderInfoSection() {
             const grid = document.getElementById('info-grid');
-            const empty = document.getElementById('info-empty');
-            if (!grid || !empty) return;
+            const emptyState = document.getElementById('info-empty');
+            const counter = document.getElementById('info-counter');
 
             const filtered = infoList.filter(item => {
                 const matchArea = currentArea === "Semua Area" || item.area === currentArea;
                 const q = currentSearch.toLowerCase();
-                const matchSearch = !q ||
+                const matchQuery = !q ||
                     item.title.toLowerCase().includes(q) ||
                     item.summary.toLowerCase().includes(q) ||
                     item.category.toLowerCase().includes(q) ||
                     item.area.toLowerCase().includes(q);
-                return matchArea && matchSearch;
+                return matchArea && matchQuery;
             });
+
+            counter.textContent = `Menampilkan ${filtered.length} info`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                empty.classList.remove('hidden');
+                emptyState.classList.remove('hidden');
+                refreshIcons();
                 return;
             }
-            empty.classList.add('hidden');
-            grid.innerHTML = filtered.map(item => {
-                const fotoSrc = resolveBeritaFoto(item);
-                return `
-                <article class="bg-white border border-slate-200/90 hover:border-emerald-500/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between">
                     <div>
-                        <div class="w-full aspect-[4/3] bg-slate-100 overflow-hidden">
+                        <div class="w-full aspect-video bg-slate-100 overflow-hidden border-b border-slate-100">
                             <img
-                                src="${escapeHTML(fotoSrc)}"
+                                src="${escapeHTML(resolveBeritaFoto(item))}"
                                 alt="${escapeHTML(item.title)}"
+                                loading="lazy"
                                 onerror="this.onerror=null;this.src='${fallbackBeritaFoto}';"
-                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                class="w-full aspect-video object-cover"
                             >
                         </div>
-                        <div class="p-5 pb-0">
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${getCategoryBadgeStyle(item.category)}">
+
+                        <div class="p-6 pb-0">
+                            <div class="flex items-center justify-between gap-2 mb-3.5">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-semibold border ${getCategoryBadgeStyle(item.category)}">
                                     ${escapeHTML(item.category)}
                                 </span>
-                                <span class="text-[11px] text-slate-400 font-medium">${escapeHTML(item.time)}</span>
+                                <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                    ${escapeHTML(formatAreaLabel(item.area))}
+                                </span>
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 group-hover:text-emerald-700 transition-colors leading-snug mb-2">
+                            <h3 class="text-lg font-bold text-slate-900 leading-snug mb-2">
                                 ${escapeHTML(item.title)}
                             </h3>
-                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">
+                            <p class="text-sm text-slate-600 leading-relaxed line-clamp-3">
                                 ${escapeHTML(item.summary)}
                             </p>
                         </div>
                     </div>
-                    <div class="p-5 pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-500">
-                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-emerald-600"></i>
-                            ${escapeHTML(item.area)}
+
+                    <div class="px-6 pb-6 pt-4 mt-5 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <span class="text-xs text-slate-400 inline-flex items-center gap-1">
+                            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                            ${escapeHTML(item.time)}
                         </span>
-                        <button type="button" onclick="openInfoDetail(${Number(item.id)})" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1 cursor-pointer">
-                            Baca Selengkapnya <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                        <button type="button" onclick="openInfoDetail(${Number(item.id)})" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 hover:text-emerald-800 cursor-pointer">
+                            Baca Detail
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </article>
-            `;
-            }).join('');
+            `).join('');
             refreshIcons();
         }
 
         function renderMarketSection() {
             const grid = document.getElementById('market-grid');
-            const empty = document.getElementById('market-empty');
-            if (!grid || !empty) return;
+            const emptyState = document.getElementById('market-empty');
 
             const filtered = marketList.filter(item => {
                 const matchArea = currentArea === "Semua Area" || item.area === currentArea;
                 const matchCat = currentCategory === "Semua" || item.category === currentCategory;
                 const q = currentSearch.toLowerCase();
-                const matchSearch = !q ||
+                const matchQuery = !q ||
                     item.name.toLowerCase().includes(q) ||
-                    item.desc.toLowerCase().includes(q) ||
                     item.seller.toLowerCase().includes(q) ||
-                    item.category.toLowerCase().includes(q) ||
-                    item.area.toLowerCase().includes(q);
-                return matchArea && matchCat && matchSearch;
+                    item.desc.toLowerCase().includes(q) ||
+                    item.category.toLowerCase().includes(q);
+                return matchArea && matchCat && matchQuery;
             });
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                empty.classList.remove('hidden');
+                emptyState.classList.remove('hidden');
+                refreshIcons();
                 return;
             }
-            empty.classList.add('hidden');
+
+            emptyState.classList.add('hidden');
             grid.innerHTML = filtered.map(item => {
                 const formattedPrice = formatRupiah(item.price);
                 const imgSrc = item.image || defaultCategoryImages[item.category] || defaultCategoryImages["Kuliner & Sembako"];
 
                 return `
-                <div class="bg-white border border-slate-200/90 hover:border-emerald-500/60 rounded-2xl overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-md transition-all group">
+                <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-300 transition-all flex flex-col justify-between group">
                     <div>
                         <div class="relative h-48 bg-slate-100 overflow-hidden">
-                            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" onerror="this.src='https://placehold.co/600x400/e2e8f0/475569?text=Produk+Warga'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img src="${escapeHTML(imgSrc)}" alt="${escapeHTML(item.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-slate-900/80 backdrop-blur-sm text-white text-[11px] font-semibold">
                                 ${escapeHTML(item.category)}
                             </span>
+                            <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-white/95 text-slate-800 text-[11px] font-bold shadow-sm inline-flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3 text-emerald-600"></i>
+                                ${escapeHTML(formatAreaLabel(item.area))}
+                            </span>
                         </div>
+
                         <div class="p-5">
-                            <div class="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
-                                <span class="font-semibold text-slate-700 truncate">${escapeHTML(item.seller)}</span>
-                                <span class="inline-flex items-center gap-1 shrink-0 text-emerald-700 font-medium">
-                                    <i data-lucide="map-pin" class="w-3 h-3"></i> ${escapeHTML(item.area)}
-                                </span>
+                            <div class="text-xs font-medium text-slate-500 mb-1 flex items-center gap-1.5">
+                                <i data-lucide="store" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                <span>${escapeHTML(item.seller)}</span>
                             </div>
-                            <h3 class="text-base font-bold text-slate-900 leading-snug mb-2 line-clamp-2">${escapeHTML(item.name)}</h3>
-                            <p class="text-lg font-extrabold text-emerald-600">${formattedPrice}</p>
+                            <h3 class="text-base font-bold text-slate-900 leading-snug mb-2 line-clamp-2">
+                                ${escapeHTML(item.name)}
+                            </h3>
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed">
+                                ${escapeHTML(item.desc)}
+                            </p>
                         </div>
                     </div>
-                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
-                        <button type="button" onclick="addToCart(${Number(item.id)})" class="flex-1 py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
-                            <i data-lucide="shopping-basket" class="w-4 h-4"></i> Tambah ke Keranjang
-                        </button>
-                        <button type="button" onclick="openProductDetail(${Number(item.id)})" class="py-2.5 px-3.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer">
-                            Detail
-                        </button>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] text-slate-400 block">Harga</span>
+                            <span class="text-base font-extrabold text-emerald-700">${formattedPrice}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openProductDetail(${Number(item.id)})" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer">
+                                Detail
+                            </button>
+                            <button type="button" onclick="addToCart(${Number(item.id)})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors cursor-pointer">
+                                <i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i>
+                                Keranjang
+                            </button>
+                        </div>
                     </div>
-                </div>`;
+                </article>
+                `;
             }).join('');
             refreshIcons();
         }
 
-        function formatPhoneDisplay(rawPhone) {
-            const digits = String(rawPhone ?? '').replace(/\D+/g, '');
-            if (!digits) return '-';
-            return digits.startsWith('62') ? '0' + digits.slice(2) : digits;
-        }
-
-        function normalizeServiceIcon(rawIcon) {
-            const allowedIcons = ['wrench', 'wind', 'truck', 'hammer', 'phone-call', 'bike', 'sparkles', 'shield-check'];
-            const clean = String(rawIcon ?? '').trim().toLowerCase();
-            return allowedIcons.includes(clean) ? clean : 'wrench';
-        }
-
         function renderServiceDirectory() {
             const grid = document.getElementById('service-directory-grid');
-            if (!grid) return;
-
             if (!Array.isArray(serviceDirectory) || serviceDirectory.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full border border-dashed border-slate-200 rounded-2xl p-6 text-center text-xs sm:text-sm text-slate-500">
-                        Belum ada data direktori jasa yang berstatus tayang.
+                    <div class="col-span-full bg-slate-800/60 border border-slate-700/80 rounded-2xl p-6 text-center text-sm text-slate-300">
+                        Belum ada data direktori jasa aktif. Klik <strong class="text-white">Daftarkan Jasa Anda</strong> untuk menambahkan.
                     </div>
                 `;
-                refreshIcons();
                 return;
             }
 
             grid.innerHTML = serviceDirectory.map(srv => {
-                const digits = String(srv.phone ?? '').replace(/\D+/g, '');
-                const waNumber = digits.startsWith('0') ? '62' + digits.slice(1) : digits;
-                const displayPhone = formatPhoneDisplay(digits);
-                const waText = encodeURIComponent(`Halo, saya ingin menghubungi jasa ${srv.name || ''} melalui SEKOTAS.`);
-                const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waText}` : '#';
-                const iconName = normalizeServiceIcon(srv.icon);
-                const badgeText = srv.badge || 'Siaga Cepat';
+                const waText = encodeURIComponent(`Halo ${srv.name}, saya menemukan kontak layanan *${srv.role}* di Sekotak. Apakah bisa dibantu hari ini?`);
+                const waUrl = `https://wa.me/${srv.phone}?text=${waText}`;
 
                 return `
-                <div class="border border-slate-200 hover:border-emerald-500/60 rounded-2xl p-4 flex flex-col justify-between bg-slate-50/50 hover:bg-white transition-all">
+                <div class="bg-slate-800/90 border border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between hover:border-emerald-500/60 transition-colors">
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-3">
-                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
-                                <i data-lucide="${escapeHTML(iconName)}" class="w-4 h-4"></i>
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="${escapeHTML(srv.icon)}" class="w-5 h-5"></i>
                             </div>
-                            <span class="px-2 py-0.5 rounded-md bg-slate-200/70 text-slate-700 text-[11px] font-semibold">${escapeHTML(badgeText)}</span>
+                            <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-slate-700 text-emerald-300">
+                                ${escapeHTML(srv.badge)}
+                            </span>
                         </div>
-                        <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHTML(srv.name)}</h3>
-                        <p class="text-xs text-slate-600 mt-1">${escapeHTML(srv.role)}</p>
-                        <p class="text-[11px] text-slate-500 mt-2 flex items-center gap-1">
-                            <i data-lucide="map-pin" class="w-3 h-3 text-emerald-600"></i> ${escapeHTML(srv.area)}
-                        </p>
-                        <p class="text-xs font-semibold text-slate-800 mt-2 flex items-center gap-1.5">
-                            <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-600"></i>
-                            <span>WA: ${escapeHTML(displayPhone)}</span>
+                        <h3 class="font-bold text-white text-base">${escapeHTML(srv.name)}</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">${escapeHTML(srv.role)}</p>
+                        <p class="text-[11px] text-slate-400 mt-2 flex items-center gap-1">
+                            <i data-lucide="map-pin" class="w-3 h-3 text-emerald-400"></i>
+                            Cakupan: ${escapeHTML(formatAreaLabel(srv.area))}
                         </p>
                     </div>
-                    <a href="${escapeHTML(waHref)}"
-                       target="_blank" rel="noopener noreferrer"
-                       class="mt-4 w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 rounded-xl transition-all">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i>
-                        Hubungi via WhatsApp
+
+                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="mt-4 w-full py-2.5 px-3 rounded-xl bg-slate-700 hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        Hubungi Sekarang
                     </a>
-                </div>`;
+                </div>
+                `;
             }).join('');
             refreshIcons();
         }
 
         function renderCommentsSection() {
-            const listEl = document.getElementById('comments-list');
-            const emptyEl = document.getElementById('comments-empty');
-            const totalEl = document.getElementById('comment-total-count');
-            if (!listEl || !emptyEl) return;
+            const container = document.getElementById('comments-list');
+            const emptyState = document.getElementById('comments-empty');
+            const totalEl = document.getElementById('comments-total-count');
 
             const filtered = commentsList.filter(c => {
                 const matchArea = currentArea === "Semua Area" || c.area === currentArea;
                 const q = currentSearch.toLowerCase();
-                const matchSearch = !q ||
+                const matchQuery = !q ||
                     c.author.toLowerCase().includes(q) ||
                     c.text.toLowerCase().includes(q) ||
                     c.area.toLowerCase().includes(q) ||
-                    c.replies.some(r => r.author.toLowerCase().includes(q) || r.text.toLowerCase().includes(q));
-                return matchArea && matchSearch;
+                    (c.replies && c.replies.some(r => r.text.toLowerCase().includes(q) || r.author.toLowerCase().includes(q)));
+                return matchArea && matchQuery;
             });
 
             if (totalEl) totalEl.textContent = commentsList.length;
+
             if (filtered.length === 0) {
-                listEl.innerHTML = '';
-                emptyEl.classList.remove('hidden');
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                refreshIcons();
                 return;
             }
-            emptyEl.classList.add('hidden');
-            listEl.innerHTML = filtered.map(c => {
-                const isReplyOpen = openReplyBoxId === c.id;
-                const repliesHTML = c.replies.length > 0 ? `
-                    <div class="mt-3.5 pl-4 border-l-2 border-emerald-200 space-y-2.5">
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(c => {
+                const initial = escapeHTML(c.author.trim().charAt(0).toUpperCase() || 'W');
+                const repliesHTML = (c.replies && c.replies.length > 0)
+                    ? `<div class="mt-3.5 pl-4 border-l-2 border-emerald-200 space-y-2.5">
                         ${c.replies.map(r => `
-                            <div class="bg-slate-50 rounded-xl p-3 border border-slate-100">
-                                <div class="flex items-center justify-between gap-2 mb-1">
+                            <div class="bg-slate-50 rounded-xl p-3">
+                                <div class="flex items-center justify-between gap-2">
                                     <span class="text-xs font-bold text-slate-800">${escapeHTML(r.author)}</span>
                                     <span class="text-[11px] text-slate-400">${escapeHTML(r.time)}</span>
                                 </div>
-                                <p class="text-xs text-slate-600 leading-relaxed">${escapeHTML(r.text)}</p>
+                                <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHTML(r.text)}</p>
                             </div>
                         `).join('')}
-                    </div>` : '';
+                       </div>`
+                    : '';
 
-                const replyFormHTML = isReplyOpen ? `
-                    <form onsubmit="submitReply(event, ${Number(c.id)})" class="mt-3 pt-3 border-t border-slate-100 space-y-2.5">
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <input type="text" id="reply-author-${Number(c.id)}" required placeholder="Nama Anda *" class="sm:col-span-1 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-xs outline-none">
-                            <input type="text" id="reply-text-${Number(c.id)}" required placeholder="Tulis balasan singkat... *" class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 focus:border-emerald-600 text-xs outline-none">
-                        </div>
-                        <div class="flex items-center justify-end gap-2">
-                            <button type="button" onclick="toggleReplyBox(${Number(c.id)})" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-500 hover:bg-slate-100 cursor-pointer">Batal</button>
-                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Kirim Balasan</button>
-                        </div>
-                    </form>` : '';
+                const replyFormHTML = openReplyBoxId === c.id
+                    ? `<form onsubmit="submitReply(event, ${Number(c.id)})" class="mt-3 pt-3 border-t border-slate-100 flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="reply-author-${Number(c.id)}" required placeholder="Nama Anda" class="sm:w-1/3 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-emerald-600">
+                        <input type="text" id="reply-text-${Number(c.id)}" required placeholder="Tulis balasan untuk ${escapeHTML(c.author)}..." class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-emerald-600">
+                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer shrink-0">Kirim</button>
+                       </form>`
+                    : '';
 
                 return `
                 <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm flex items-center justify-center shrink-0">
-                                ${escapeHTML(c.author.charAt(0).toUpperCase())}
+                                ${initial}
                             </div>
                             <div>
-                                <div class="text-sm font-bold text-slate-900">${escapeHTML(c.author)}</div>
-                                <div class="flex items-center gap-2 text-[11px] text-slate-500">
-                                    <span class="inline-flex items-center gap-1 text-emerald-700 font-medium">
-                                        <i data-lucide="map-pin" class="w-3 h-3"></i> ${escapeHTML(c.area)}
-                                    </span>
-                                    <span>&bull;</span>
-                                    <span>${escapeHTML(c.time)}</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="text-sm font-bold text-slate-900">${escapeHTML(c.author)}</span>
+                                    <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHTML(formatAreaLabel(c.area))}</span>
                                 </div>
+                                <span class="text-[11px] text-slate-400">${escapeHTML(c.time)}</span>
                             </div>
                         </div>
                         <button type="button" onclick="toggleReplyBox(${Number(c.id)})" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 transition-colors cursor-pointer">
@@ -1413,7 +1294,7 @@
             });
             openReplyBoxId = null;
             renderCommentsSection();
-            showToast('Balasan ditambahkan pada sesi browser ini.');
+            showToast('Balasan ditampilkan pada sesi halaman ini.');
         }
 
         function renderAll() {
@@ -1634,55 +1515,44 @@
         document.getElementById('form-add-product').addEventListener('submit', async (e) => {
             e.preventDefault();
             const formEl = e.target;
-            const name = document.getElementById('prod-name').value.trim();
-            const category = document.getElementById('prod-category').value;
-            const price = Number(document.getElementById('prod-price').value) || 0;
-            const seller = document.getElementById('prod-seller').value.trim();
-            const area = document.getElementById('prod-area').value;
-            const whatsapp = document.getElementById('prod-wa').value.trim();
-            const desc = document.getElementById('prod-desc').value.trim();
-            if (!name || !seller || price <= 0) return;
-
-            marketList.unshift({
+            const fd = new FormData(formEl);
+            const category = String(fd.get('kategori') || 'Kuliner & Sembako');
+            const newItem = {
                 id: Date.now(),
-                name,
-                category,
-                price,
-                seller,
-                area,
-                whatsapp,
+                name: String(fd.get('nama_item') || '').trim(),
+                category: category,
+                price: Number(fd.get('harga') || 0),
+                seller: String(fd.get('nama_penjual') || '').trim(),
+                area: String(fd.get('wilayah') || 'Pusat Kota'),
+                whatsapp: String(fd.get('no_wa') || '').trim(),
                 image: defaultCategoryImages[category] || defaultCategoryImages["Kuliner & Sembako"],
-                desc
-            });
+                desc: String(fd.get('deskripsi') || '').trim()
+            };
+            marketList.unshift(newItem);
             renderMarketSection();
             formEl.reset();
             closeModal('post-modal');
-            showToast('Produk/Jasa ditambahkan pada sesi browser ini.');
+            showToast('Produk/Jasa berhasil ditambahkan ke Pasar Warga.');
         });
 
         document.getElementById('form-kata-warga').addEventListener('submit', async (e) => {
             e.preventDefault();
             const formEl = e.target;
-            const author = document.getElementById('comment-author').value.trim();
-            const area = document.getElementById('comment-area').value;
-            const text = document.getElementById('comment-text').value.trim();
-            if (!author || !text) return;
-
+            const fd = new FormData(formEl);
             commentsList.unshift({
                 id: Date.now(),
-                author,
-                area,
+                author: String(fd.get('nama_warga') || 'Warga').trim(),
+                area: String(fd.get('wilayah') || 'Pusat Kota'),
                 time: 'Baru saja',
-                text,
+                text: String(fd.get('komentar') || '').trim(),
                 replies: []
             });
             renderCommentsSection();
             formEl.reset();
-            showToast('Komentar ditambahkan pada sesi browser ini.');
+            showToast('Komentar berhasil ditambahkan pada sesi ini.');
         });
 
         window.addEventListener('DOMContentLoaded', () => {
-            hydrateStaticHeadlineAndPromo();
             renderAll();
             renderServiceDirectory();
             updateSekotasCartCount();
@@ -1717,194 +1587,130 @@
             async function loadTasikWeather() {
                 const tempEl = document.getElementById('tasik-weather-temp');
                 const wDescEl = document.getElementById('tasik-weather-desc');
-
-                if (!tempEl || !wDescEl) return;
-
                 try {
                     const url = 'https://api.open-meteo.com/v1/forecast?latitude=-7.3274&longitude=108.2207&current=temperature_2m,weather_code&timezone=Asia%2FJakarta';
                     const response = await fetch(url);
-                    if (!response.ok) {
-                        throw new Error('Gagal mengambil data cuaca');
-                    }
-
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
                     const data = await response.json();
-                    const temperature = data.current.temperature_2m;
-                    const weatherCode = data.current.weather_code;
+                    const suhu = Math.round(data.current.temperature_2m);
+                    const kode = Number(data.current.weather_code);
+                    if (tempEl) tempEl.textContent = `${suhu}°C`;
 
-                    const weatherDescriptions = {
-                        0: 'Cerah',
-                        1: 'Cerah berawan',
-                        2: 'Berawan sebagian',
-                        3: 'Berawan',
-                        45: 'Berkabut',
-                        48: 'Kabut tebal',
-                        51: 'Gerimis ringan',
-                        53: 'Gerimis',
-                        55: 'Gerimis lebat',
-                        61: 'Hujan ringan',
-                        63: 'Hujan sedang',
-                        65: 'Hujan lebat',
-                        71: 'Salju ringan',
-                        73: 'Salju sedang',
-                        75: 'Salju lebat',
-                        80: 'Hujan lokal',
-                        81: 'Hujan sedang',
-                        82: 'Hujan deras',
-                        95: 'Hujan petir',
-                        96: 'Hujan petir dan es',
-                        99: 'Hujan petir dan es lebat'
-                    };
+                    const labelCuaca = {
+                        0: 'Cerah', 1: 'Cerah Berawan', 2: 'Berawan', 3: 'Mendung',
+                        45: 'Berkabut', 48: 'Kabut Tebal', 51: 'Gerimis Ringan', 53: 'Gerimis',
+                        55: 'Gerimis Lebat', 61: 'Hujan Ringan', 63: 'Hujan Sedang', 65: 'Hujan Lebat',
+                        80: 'Hujan Lokal', 81: 'Hujan Deras', 82: 'Hujan Sangat Deras', 95: 'Hujan Petir'
+                    }[kode] || 'Berawan';
 
-                    tempEl.textContent = Math.round(temperature) + '°C';
-                    wDescEl.textContent = weatherDescriptions[weatherCode] || 'Kondisi cuaca diperbarui';
-                } catch (error) {
-                    if (wDescEl) wDescEl.textContent = 'Data cuaca tidak tersedia';
-                    console.error(error);
+                    if (wDescEl) wDescEl.textContent = `${labelCuaca} • Tasik`;
+                } catch (_) {
+                    if (tempEl) tempEl.textContent = '27°C';
+                    if (wDescEl) wDescEl.textContent = 'Berawan • Tasik';
                 }
             }
-
             loadTasikWeather();
-            setInterval(loadTasikWeather, 15 * 60 * 1000);
 
-            function pilihSholatBerikutnya(timings) {
-                const daftar = [
-                    { nama: 'Subuh', waktu: timings.Fajr },
-                    { nama: 'Dzuhur', waktu: timings.Dhuhr },
-                    { nama: 'Ashar', waktu: timings.Asr },
-                    { nama: 'Maghrib', waktu: timings.Maghrib },
-                    { nama: 'Isya', waktu: timings.Isha }
-                ];
+            const faktaTasik = [
+                'Kota Tasikmalaya dijuluki Sang Mutiara dari Priangan Timur sekaligus pusat kerajinan Payung Geulis, Kelom Geulis, dan Bordir.',
+                'Kawasan Jalan HZ. Mustofa menjadi pusat niaga, kuliner, dan ruang publik utama warga Kota Tasikmalaya.',
+                'Situ Gede di Kecamatan Mangkubumi merupakan danau wisata ikonik dengan pulau kecil di tengahnya.',
+                'Kuliner khas Tasikmalaya seperti Nasi Tutug Oncom (TO), Kupat Tanjung, dan Soto Pataruman digemari warga maupun pelancong.',
+                'Sentra bordir Kawalu dan anyaman mendong Purbaratu menjadi penggerak utama ekonomi kreatif UMKM Kota Tasikmalaya.'
+            ];
+            let idxFakta = 0;
+            const factTextEl = document.getElementById('tasik-fact-text');
+            const factNextBtn = document.getElementById('tasik-fact-next');
+            if (factNextBtn && factTextEl) {
+                factNextBtn.addEventListener('click', () => {
+                    idxFakta = (idxFakta + 1) % faktaTasik.length;
+                    factTextEl.textContent = faktaTasik[idxFakta];
+                });
+            }
 
+            let jadwalSholatHariIni = {
+                Subuh: '04:05',
+                Dzuhur: '11:39',
+                Ashar: '15:04',
+                Maghrib: '17:50',
+                Isya: '19:04'
+            };
+
+            function perbaruiSholatBerikutnya() {
+                if (!prayerTimeEl || !prayerNameEl) return;
                 const now = new Date();
                 const menitSekarang = now.getHours() * 60 + now.getMinutes();
 
-                for (const item of daftar) {
-                    if (!item.waktu) continue;
-                    const bersih = item.waktu.split(' ')[0];
-                    const [h, m] = bersih.split(':').map(Number);
-                    if ((h * 60 + m) >= menitSekarang) {
-                        return { nama: item.nama, waktu: bersih };
+                const urutan = [
+                    { nama: 'Subuh', waktu: jadwalSholatHariIni.Subuh },
+                    { nama: 'Dzuhur', waktu: jadwalSholatHariIni.Dzuhur },
+                    { nama: 'Ashar', waktu: jadwalSholatHariIni.Ashar },
+                    { nama: 'Maghrib', waktu: jadwalSholatHariIni.Maghrib },
+                    { nama: 'Isya', waktu: jadwalSholatHariIni.Isya }
+                ];
+
+                let terpilih = { nama: 'Subuh', waktu: jadwalSholatHariIni.Subuh };
+                for (const item of urutan) {
+                    const [j, m] = item.waktu.split(':').map(Number);
+                    if (!Number.isNaN(j) && !Number.isNaN(m) && (j * 60 + m) > menitSekarang) {
+                        terpilih = item;
+                        break;
                     }
                 }
-                const subuhBesok = (timings.Fajr || '04:15').split(' ')[0];
-                return { nama: 'Subuh', waktu: subuhBesok };
+
+                prayerTimeEl.textContent = terpilih.waktu;
+                prayerNameEl.textContent = `${terpilih.nama} • Tasik`;
             }
+
+            perbaruiSholatBerikutnya();
+            setInterval(perbaruiSholatBerikutnya, 30000);
 
             fetch('https://api.aladhan.com/v1/timingsByCity?city=Tasikmalaya&country=Indonesia&method=20')
-                .then((res) => res.json())
-                .then((json) => {
-                    if (json && json.data && json.data.timings) {
-                        const next = pilihSholatBerikutnya(json.data.timings);
-                        if (prayerTimeEl) prayerTimeEl.textContent = next.waktu;
-                        if (prayerNameEl) prayerNameEl.textContent = `${next.nama} • Tasik`;
-                    }
+                .then(res => res.ok ? res.json() : Promise.reject(res.status))
+                .then(json => {
+                    const t = json && json.data && json.data.timings ? json.data.timings : null;
+                    if (!t) return;
+                    jadwalSholatHariIni = {
+                        Subuh: String(t.Fajr || jadwalSholatHariIni.Subuh).slice(0, 5),
+                        Dzuhur: String(t.Dhuhr || jadwalSholatHariIni.Dzuhur).slice(0, 5),
+                        Ashar: String(t.Asr || jadwalSholatHariIni.Ashar).slice(0, 5),
+                        Maghrib: String(t.Maghrib || jadwalSholatHariIni.Maghrib).slice(0, 5),
+                        Isya: String(t.Isha || jadwalSholatHariIni.Isya).slice(0, 5)
+                    };
+                    perbaruiSholatBerikutnya();
                 })
-                .catch(() => {
-                    if (prayerTimeEl) prayerTimeEl.textContent = '18:05';
-                    if (prayerNameEl) prayerNameEl.textContent = 'Maghrib • Tasik';
-                });
-        })();
-    </script>
-    <script>
-        (function () {
-            const faktaTasik = [
-                "Kota Tasikmalaya dikenal luas sebagai salah satu sentra bordir, kelom geulis, dan anyaman mendong di Jawa Barat.",
-                "Masjid Agung Kota Tasikmalaya berdiri di kawasan pusat kota dekat Alun-Alun dan menjadi salah satu titik kumpul warga.",
-                "Situ Gede di Kecamatan Mangkubumi menjadi salah satu danau sekaligus kawasan wisata alam yang lekat dengan warga Tasikmalaya.",
-                "Kuliner khas seperti kupat tahu, nasi TO, dan rangginang mudah ditemukan di berbagai sudut kota dari pagi hingga malam.",
-                "Kota Tasikmalaya terbagi ke dalam 10 kecamatan, di antaranya Cihideung, Tawang, Bungursari, Indihiang, dan Mangkubumi."
-            ];
+                .catch(() => {});
 
-            const elFact = document.getElementById("tasik-fun-fact");
-            const btnNext = document.getElementById("tasik-fact-next");
-            if (!elFact || !btnNext || faktaTasik.length === 0) return;
-
-            const hariKe = Math.floor(Date.now() / 86400000);
-            let idx = hariKe % faktaTasik.length;
-            elFact.textContent = faktaTasik[idx];
-
-            btnNext.addEventListener("click", function () {
-                idx = (idx + 1) % faktaTasik.length;
-                elFact.textContent = faktaTasik[idx];
-            });
-        })();
-    </script>
-    <script>
-        (function () {
-            const kursTextEl = document.getElementById('tasik-kurs-multi');
-            const kursBtnEl = document.getElementById('tasik-kurs-refresh');
-            const kursUpdatedEl = document.getElementById('tasik-kurs-updated');
-            if (!kursTextEl) return;
-
-            function formatIdr(angka) {
-                return new Intl.NumberFormat('id-ID', {
-                    style: 'currency',
-                    currency: 'IDR',
-                    minimumFractionDigits: 0,
-                    maximumFractionDigits: 0
-                }).format(angka);
-            }
-
-            function formatJamSekarang() {
-                const now = new Date();
-                const jam = String(now.getHours()).padStart(2, '0');
-                const menit = String(now.getMinutes()).padStart(2, '0');
-                return `• Update ${jam}:${menit} WIB`;
-            }
-
-            function renderKursChips(items) {
-                kursTextEl.innerHTML = items.map((item) => `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900/75 border border-slate-700/80">
-                        <span class="text-[11px] font-bold tracking-wide text-slate-400">${item.code}</span>
-                        <strong class="font-extrabold ${item.color}">${item.value}</strong>
-                    </span>
-                `).join('') + `<span class="text-[11px] text-slate-400 ml-0.5">(referensi)</span>`;
-            }
-
-            async function loadKursMulti() {
-                kursTextEl.innerHTML = '<span class="text-slate-300">Memuat kurs referensi ke Rupiah...</span>';
-                if (kursUpdatedEl) kursUpdatedEl.textContent = '';
+            async function loadFxRates() {
+                const usdEl = document.getElementById('fx-usd-idr');
+                const sarEl = document.getElementById('fx-sar-idr');
+                const myrEl = document.getElementById('fx-myr-idr');
+                const statusEl = document.getElementById('fx-rate-status');
+                const fmtIdr = (val) => 'Rp ' + Math.round(val).toLocaleString('id-ID');
 
                 try {
                     const res = await fetch('https://open.er-api.com/v6/latest/USD');
-                    if (!res.ok) {
-                        throw new Error('Gagal mengambil data kurs');
-                    }
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
                     const data = await res.json();
-                    const rates = data && data.rates;
-                    const usdToIdr = rates && Number(rates.IDR);
-                    const usdToSgd = rates && Number(rates.SGD);
-                    const usdToSar = rates && Number(rates.SAR);
+                    const rates = data && data.rates ? data.rates : null;
+                    if (!rates || !rates.IDR) throw new Error('Data kurs tidak tersedia');
 
-                    if (!usdToIdr || !usdToSgd || !usdToSar) {
-                        throw new Error('Data kurs belum lengkap');
-                    }
+                    const idrPerUsd = Number(rates.IDR);
+                    const idrPerSar = rates.SAR ? idrPerUsd / Number(rates.SAR) : idrPerUsd / 3.75;
+                    const idrPerMyr = rates.MYR ? idrPerUsd / Number(rates.MYR) : idrPerUsd / 4.45;
 
-                    const sgdToIdr = usdToIdr / usdToSgd;
-                    const sarToIdr = usdToIdr / usdToSar;
-
-                    renderKursChips([
-                        { code: 'USD', value: formatIdr(usdToIdr), color: 'text-white' },
-                        { code: 'SGD', value: `~${formatIdr(sgdToIdr)}`, color: 'text-emerald-300' },
-                        { code: 'SAR', value: `~${formatIdr(sarToIdr)}`, color: 'text-amber-300' }
-                    ]);
-
-                    if (kursUpdatedEl) {
-                        kursUpdatedEl.textContent = formatJamSekarang();
-                    }
-                } catch (err) {
-                    kursTextEl.innerHTML = '<span class="text-slate-300">Kurs referensi belum tersedia saat ini.</span>';
-                    if (kursUpdatedEl) kursUpdatedEl.textContent = '';
-                    console.error(err);
+                    if (usdEl) usdEl.textContent = fmtIdr(idrPerUsd);
+                    if (sarEl) sarEl.textContent = fmtIdr(idrPerSar);
+                    if (myrEl) myrEl.textContent = fmtIdr(idrPerMyr);
+                    if (statusEl) statusEl.textContent = 'Diperbarui otomatis';
+                } catch (_) {
+                    if (usdEl) usdEl.textContent = 'Rp 16.350';
+                    if (sarEl) sarEl.textContent = 'Rp 4.360';
+                    if (myrEl) myrEl.textContent = 'Rp 3.680';
+                    if (statusEl) statusEl.textContent = 'Kurs referensi';
                 }
             }
-
-            loadKursMulti();
-            setInterval(loadKursMulti, 30 * 60 * 1000);
-
-            if (kursBtnEl) {
-                kursBtnEl.addEventListener('click', loadKursMulti);
-            }
+            loadFxRates();
         })();
     </script>
 </body>
